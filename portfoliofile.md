@@ -33,6 +33,8 @@ Use this as the starting brief for the next portfolio or one-page site.
 | 22 | Make the site load fast | Two resized copies of every gallery photo: `photo/thumbs/` (720px, q80) and `photo/thumbs-sm/` (420px, q78). Page images use `srcset` + `sizes`; the fans and the lightbox strip use the 420px copies; the lightbox itself still opens the originals. The hero image is preloaded with `fetchpriority=high`. Font Awesome CSS no longer blocks the first paint; CDNs are preconnected; Jost 300 was dropped. **First load: 5.8 MB → 1.2 MB on phones, 1.6 MB on desktop.** Also fixed a load bug (see §4.10): the page opened scrolled down to the contact form. |
 | 23 | Push to GitHub | Repo: **github.com/Tormoond/Elena-portfolio--2** (branch `main`). The form scripts, thumbnails and speed work went in a second commit. `.gitignore` keeps the old web-designer backup and throwaway `_*.html` copies out. |
 | 24 | Link preview shows "ELENA INTERIORS" | `<title>` (and the `uk`/`cs` `title` keys) → **ELENA INTERIORS**. Added Open Graph tags (`og:title`, `og:description`, `og:url`, `og:image` = the lake guesthouse 720px thumb, `twitter:card`). Meta description: Barcelona → Plzeň. Live site: **https://tormoond.github.io/Elena-portfolio--2/**. Telegram caches previews; refresh with @WebpageBot or send the link with `?v=2`. |
+| 25 | Footer tagline: Barcelona → Czech Republic | `foot.tag` → "Interior design and architectural visualization. Drawn with soul in the Czech Republic." UA "…в Чехії", CZ "…v České republice". The About text and `cta.re` still say Barcelona (see §7). |
+| 26 | Full translation on mobile/tablet; toggle order EN · CZ · UA | The switch itself worked; some strings were never wired to i18n. Now translated: the CTA ghost word "Interiors" (`cta.ghost`: Interiéry / Інтер'єри), the portrait name card (`about.name`: UA **Олена**), UA `form.email` → "Ел. пошта", the "Scroll" cue, the skip link, every `aria-label` (nav, menu/close menu, language groups, lightbox, hero "Open …" buttons, fan cards "Interior N of M") and all 8 image `alt`s (`alt.*` keys). Both toggles (nav pills and mobile menu) reordered to **EN · CZ · UA**. Verified in headless Chrome at 390px and 820px with real touch taps through the burger menu. |
 
 **Key decision:** the site must show the **real work**. Invented stats, testimonials and stock photos were removed rather than reworded.
 
@@ -77,6 +79,9 @@ Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
 - English is **captured from the DOM** at load (`EN[key]=el.innerHTML`), so only the other languages live in `I18N.uk` / `I18N.cs`.
 - Keys can be reused in several places (e.g. `pj.plans.t` is both a card title and a service name).
 - The choice persists in `localStorage` inside try/catch.
+- **aria-labels** use `data-i18n-aria="key"`; labels built from other strings use their own hooks: `data-i18n-open="lake"` → `tr('a.open')+' '+plain('pj.lake.t')`, and fan cards use the template `a.intof` ("Interior {n} of {t}"). English values that aren't in the DOM (`a.menuClose`, `a.open`, `a.intof`) are added to `EN` by hand.
+- Anything JS writes (burger label, fan-card labels) must be **re-applied inside `render()`**. Don't reference `const`s declared later in the script (e.g. `burger`): `render()` runs early when the saved language is restored, so query the element instead.
+- Key coverage alone isn't enough: decorative text (`.ghost`), name cards, skip links, `aria-label`s and `alt`s were all missed because they had **no key at all**. Check the rendered page too (§6).
 - **Always check key coverage** (§6).
 
 ### 4.2 Language-switch animation
@@ -195,6 +200,7 @@ Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
 | Decode embedded base64 | Regex `data:image/webp;base64,(...)` → `[IO.File]::WriteAllBytes`. |
 | JS syntax check | `node -e 'new Function(html.split("<script>")[1].split("</script>")[0])'` |
 | i18n coverage | Use node to collect every `data-i18n` key and diff it against `I18N.uk` / `I18N.cs`. |
+| i18n on the rendered page | Node 22 has a global `WebSocket`, so drive headless Chrome over CDP with no packages: `--headless=new --remote-debugging-port`, `Emulation.setDeviceMetricsOverride` (390 / 820 wide, `mobile:true`), tap with `Input.dispatchTouchEvent`. After each language switch, collect visible text nodes plus every `aria-label` and `alt`, and list the strings identical to English (or Latin text in UA). Whatever is left should only be brand names, emails and handles. |
 | Screenshots | `msedge --headless --screenshot --window-size=W,H --virtual-time-budget=7000` |
 
 **Screenshot gotchas**
@@ -218,7 +224,7 @@ Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
 
 ## 7. Open items on this project
 
-- [ ] **Barcelona leftovers** (EN/UA/CZ): the About text ("I work from Barcelona…"), the line under the CTA button (`cta.re`) and the footer tagline (`foot.tag`). Ask whether all of them should say Plzeň.
+- [ ] **Barcelona leftovers** (EN/UA/CZ): the About text ("I work from Barcelona…", `about.p`) and the line under the CTA button (`cta.re`). Asked whether they should say the Czech Republic or Plzeň; waiting for an answer. (Footer tagline done, see 25.)
 - [ ] The "www.elenadesigns.com" link in the contact block points to the old domain. Remove it or replace it.
 - [ ] The stats block still says "Designer, from first sketch to final drawing" (`fact.4`). Decide whether it should match the new About heading.
 - [ ] **Deploy the form backend** (logged in as lenasorochenk@gmail.com): create a Google Sheet → Extensions → Apps Script → paste `book/google-apps-script.gs` → run `testSubmission` once to grant permissions → Deploy → Web app (Execute as: Me, Who has access: Anyone) → paste the `/exec` URL into `SCRIPT_URL` in `book/consultation-form.js`. For WhatsApp, get a CallMeBot key for +420 728 345 904 and save it as the Script Property `CALLMEBOT_APIKEY`. After any change to the `.gs` file, redeploy as a **new version** of the same deployment, or the URL keeps running the old code.
@@ -227,7 +233,7 @@ Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
 - [ ] Ask Elena to confirm the project titles and descriptions, which were inferred from the images.
 - [ ] Possible next step: sharing previews (`og:image`) and a favicon. More speed: WebP/AVIF copies (needs a real encoder; System.Drawing can't write WebP) and self-hosting the fonts/libraries.
 - [ ] When new photos are added, regenerate both thumbnail folders (same script, `-Max 720 -Q 80` and `-Max 420 -Q 78`).
-- [x] Done: Plzeň location, WhatsApp, new email, hero label, About heading, copyright line, wave dividers, custom dropdown, footer "Scroll up".
+- [x] Done: Plzeň location, WhatsApp, new email, hero label, About heading, copyright line, wave dividers, custom dropdown, footer "Scroll up", footer tagline, full mobile/tablet translation, EN · CZ · UA toggle order.
 
 ---
 
