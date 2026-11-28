@@ -26,10 +26,11 @@
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <style>
 :root{
-  --dark:#1C1714; --dark2:#171210; --dark3:#120E0C;
-  --accent:#A68B5B; --accent-rgb:166,139,91; --accent-deep:#7D6740; --accent-soft:#C9B387; --on-accent:#1C1714; --label:#7D6740;
-  --olive:#6F7A45; --cream:#F7F1E8; --cream2:#FBF6EF; --paper:#F2E9DC;
-  --text:#2B211C; --muted:#6E6057; --line:rgba(43,33,28,.12);
+  /* dark version, 60/30/10: terracotta (main) / terrazzo greys + white (companion) / black (accent) */
+  --dark:#1A1614; --dark2:#6A3323; --dark3:#5A2B1D; --rust:#6A3323; --rust-rgb:106,51,35;
+  --accent:#1A1614; --accent-rgb:26,22,20; --accent-deep:#3B3431; --accent-soft:#E4E4E4; --on-accent:#fff; --label:#1A1614;
+  --olive:#6F7A45; --cream:#DCDCDC; --cream2:#F2F2F2; --paper:#E6E6E6;
+  --text:#1A1614; --muted:#55504D; --line:rgba(26,22,20,.14);
   --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   /* type scale: 1.333 ratio, fluid */
@@ -515,19 +516,38 @@ html.pal-anim .pal-toggle img{transition:transform .6s var(--ease)!important}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
 
-/* dark palette: Selected work on Aloe */
-html:not([data-palette=b]) #work{background:#DADED8;--muted:#5C4F48;--accent-deep:#6B5735;--label:#6B5735}
-html:not([data-palette=b]) #facts .wave{color:#DADED8!important}
-/* dark palette: "View my work" true-gold shimmer, 8s loop */
-html:not([data-palette=b]) .hero-ctas .btn-fill{background:linear-gradient(110deg,#A68B5B 0%,#C9A54A 18%,#D4AF37 30%,#F3E2A0 42%,#D4AF37 54%,#B8953F 72%,#A68B5B 100%) 0 0/200% 100% repeat-x;animation:goldFlow 8s linear infinite;color:#1C1714}
-@keyframes goldFlow{from{background-position:0 0}to{background-position:-200% 0}}
-html:not([data-palette=b]) .hero-ctas .btn-fill:hover{color:#fff}
-/* dark palette: Tobacco #B59E7D for the CTA buttons, the "Most requested" badge and "Scroll up" */
-html:not([data-palette=b]) .nav-right .btn-fill,html:not([data-palette=b]) .mm-foot .btn-fill,html:not([data-palette=b]) .about-copy .btn-fill,html:not([data-palette=b]) #cta .btn-fill,html:not([data-palette=b]) #contact-form .btn-fill,html:not([data-palette=b]) .popular{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px,rgba(0,0,0,.04) 3px 4px,transparent 4px 7px),linear-gradient(90deg,#A8926F 0%,#C9B796 7%,#B59E7D 13%,#A08B6D 21%,#D9CBB1 31%,#B59E7D 39%,#A38D6E 49%,#CFBFA1 59%,#B09878 69%,#E1D5BF 79%,#B59E7D 89%,#A8926F 100%);background-size:auto,100% 100%;background-repeat:repeat,no-repeat;color:#1C1714}
-html:not([data-palette=b]) .nav-right .btn-fill:hover,html:not([data-palette=b]) .mm-foot .btn-fill:hover,html:not([data-palette=b]) .about-copy .btn-fill:hover,html:not([data-palette=b]) #cta .btn-fill:hover,html:not([data-palette=b]) #contact-form .btn-fill:hover{color:#fff}
-html:not([data-palette=b]) .to-top:hover,html:not([data-palette=b]) .foot-top:hover,html:not([data-palette=b]) .foot-top:active{background:#B59E7D;border-color:#B59E7D;color:#1C1714}
-html:not([data-palette=b]) .foot-top i{background:#B59E7D;color:#1C1714}
-html:not([data-palette=b]) .foot-top:hover i,html:not([data-palette=b]) .foot-top:active i{background:rgba(28,23,20,.14)}
+/* DARK VERSION (default): terracotta 60% · terrazzo grey/white 30% · black 10% */
+html:not([data-palette=b]) #nav.scrolled{background:rgba(var(--rust-rgb),.95);box-shadow:0 2px 24px rgba(0,0,0,.25)}
+html:not([data-palette=b]) #mobile-menu{background:radial-gradient(ellipse 80% 50% at 100% 0%,rgba(0,0,0,.22),transparent 70%),var(--rust)}
+html:not([data-palette=b]) #hero::before{background:radial-gradient(ellipse 60% 70% at 78% 45%,rgba(255,255,255,.07),transparent 70%),radial-gradient(ellipse 70% 90% at 100% 0%,rgba(0,0,0,.28),transparent 70%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/28px 28px}
+html:not([data-palette=b]) .hero-shade{background:#1A1614}
+html:not([data-palette=b]) #work{background:var(--rust);color:#fff;--dark:#fff;--muted:rgba(255,255,255,.8);--accent-deep:#E4E4E4;--label:#E4E4E4;--line:rgba(255,255,255,.16)}
+html:not([data-palette=b]) #work .label::before{background:#E4E4E4}
+html:not([data-palette=b]) #work .card-open{color:#1A1614}
+html:not([data-palette=b]) #work .card-media{background:rgba(0,0,0,.18)}
+html:not([data-palette=b]) #facts .wave{color:var(--rust)!important}
+html:not([data-palette=b]) #services{background:linear-gradient(180deg,var(--dark3),var(--rust))}
+html:not([data-palette=b]) .service-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+html:not([data-palette=b]) .service-card.featured{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.18)}
+html:not([data-palette=b]) .icon-box{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.16)}
+html:not([data-palette=b]) .feat-img{border-top-color:rgba(255,255,255,.16)}
+html:not([data-palette=b]) .ck{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.2)}
+html:not([data-palette=b]) .about-photo{background:linear-gradient(170deg,#C98D74 0%,var(--rust) 70%,#3E1D13 100%)}
+html:not([data-palette=b]) .lang{border-color:rgba(255,255,255,.3)}
+html:not([data-palette=b]) #cta{background:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(180deg,#E6E6E6,#D4D4D4)}
+html:not([data-palette=b]) .foot-top i{background:var(--rust)}
+html:not([data-palette=b]) .foot-top:hover,html:not([data-palette=b]) .foot-top:active,html:not([data-palette=b]) .to-top:hover{background:var(--rust);border-color:var(--rust)}
+html:not([data-palette=b]) .foot-top:hover i,html:not([data-palette=b]) .foot-top:active i{background:rgba(255,255,255,.2)}
+html:not([data-palette=b]) .social a:hover,html:not([data-palette=b]) footer h4,html:not([data-palette=b]) footer ul i{color:#C98D74}
+html:not([data-palette=b]) .scroll-cue,html:not([data-palette=b]) .mm-label{color:rgba(255,255,255,.72)}
+html:not([data-palette=b]) #contact{background:var(--rust);color:#fff;--dark:#fff;--muted:rgba(255,255,255,.82);--line:rgba(255,255,255,.16);--accent-deep:#fff}
+html:not([data-palette=b]) #contact .c-line i,html:not([data-palette=b]) #contact .dp-sub i{color:#E4E4E4}
+html:not([data-palette=b]) #contact .dp-card,html:not([data-palette=b]) #contact .cselect-btn,html:not([data-palette=b]) #contact .cselect-list{--dark:#1A1614;--muted:#55504D;--line:rgba(26,22,20,.14);--accent-deep:#3B3431;color:#1A1614}
+html:not([data-palette=b]) #contact .dp-card .dp-sub i{color:var(--accent)}
+html:not([data-palette=b]) #form-status.is-error{color:#FFC9BC}
+html:not([data-palette=b]) #contact .form-ok i{color:#E4E4E4}
+html:not([data-palette=b]) #contact .wave{color:#1A1614!important}
+html:not([data-palette=b]) .brand .dot{background:#E4E4E4}
 
 /* PALETTE B: Powder Blue · Milk Foam · Espresso · Moss Green */
 html[data-palette=b]{
