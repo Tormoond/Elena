@@ -1,6 +1,6 @@
 # Portfolio Site Playbook
 
-Lessons and reusable pieces from building **Elena · Interior Designer** (`index.html`, Nov 21–23, 2026).
+Lessons and reusable pieces from building **Elena · Visualization** (`index.html`, Nov 21–28, 2026; repositioned from "interior designer" to "visualizer & sketch artist" on Nov 28).
 Use this as the starting brief for the next portfolio or one-page site.
 
 ---
@@ -35,6 +35,17 @@ Use this as the starting brief for the next portfolio or one-page site.
 | 24 | Link preview shows "ELENA INTERIORS" | `<title>` (and the `uk`/`cs` `title` keys) → **ELENA INTERIORS**. Added Open Graph tags (`og:title`, `og:description`, `og:url`, `og:image` = the lake guesthouse 720px thumb, `twitter:card`). Meta description: Barcelona → Plzeň. Live site: **https://tormoond.github.io/Elena-portfolio--2/**. Telegram caches previews; refresh with @WebpageBot or send the link with `?v=2`. |
 | 25 | Footer tagline: Barcelona → Czech Republic | `foot.tag` → "Interior design and architectural visualization. Drawn with soul in the Czech Republic." UA "…в Чехії", CZ "…v České republice". The About text and `cta.re` still say Barcelona (see §7). |
 | 26 | Full translation on mobile/tablet; toggle order EN · CZ · UA | The switch itself worked; some strings were never wired to i18n. Now translated: the CTA ghost word "Interiors" (`cta.ghost`: Interiéry / Інтер'єри), the portrait name card (`about.name`: UA **Олена**), UA `form.email` → "Ел. пошта", the "Scroll" cue, the skip link, every `aria-label` (nav, menu/close menu, language groups, lightbox, hero "Open …" buttons, fan cards "Interior N of M") and all 8 image `alt`s (`alt.*` keys). Both toggles (nav pills and mobile menu) reordered to **EN · CZ · UA**. Verified in headless Chrome at 390px and 820px with real touch taps through the burger menu. |
+| 27 | Rebrand: interior designer → **visualizer & sketch artist** (Nov 28) | Logo/title/OG → **ELENA VISUALIZATION**. New copy in EN/UA/CZ for: hero label ("Visualization & sketching · Interiors · Exteriors · Landscape"), hero intro, hero buttons ("View my work ↓" / "Discuss a project"), marquee (first items "Visualization · Sketching"), facts (57 → "Sketches & visualizations", `fact.4` "Visualization & sketches, from idea to finished image"), work intro, card link "View visualizations", Seaside hotel category + description, services heading/intro, service cards 1–3 (titles, texts; card 1 now has 3 bullets), the 4 process steps (brief → 3D model & views → colour sketch → revisions & delivery), About (badge "Visualizer · Sketch artist", heading, text with Plzeň + certificates, 4 new checks), CTA ghost word "Sketches", CTA text, `cta.re` "… · Plzeň, Czech Republic", contact heading "Have a space you want to visualize?". **Barcelona is gone everywhere.** |
+| 28 | Site always opened in English | First visit now follows the browser language (uk/ru → UA, cs/sk → CZ, anything else → EN). A language picked with the toggle is still saved and wins. |
+| 29 | "Which colours does the site use, in %?" | Measured two ways: mentions in CSS (node script resolving `var(--x)`) and **visual area** (full-page CDP screenshot, each pixel classified to the nearest palette colour in a C# helper). See §4.17. |
+| 30 | Palette toggle in the header | Second palette **B: Powder Blue `#B8CEDC` (dominant) · Milk Foam `#F0EDE3` (bg/cards) · Espresso `#3E2926` (text) · Moss Green `#4F6E42` (accent)**, switched by a round button that shows `favicon.ico` (paint roller). The new palette spreads from the button as **one circular wave** (View Transitions). Phones/tablets: the button lives in the burger menu, the menu closes first and the wave starts from the logo dot. **Palette B (light) loads by default on every visit**; the choice is not saved. See §4.14. |
+| 31 | Dark palette iterations | Orange → muted gold `#A68B5B` (dark text on gold buttons for contrast) → Aloe `#DADED8` work section → true-gold shimmer on "View my work" → Tobacco `#B59E7D` brushed-metal buttons (static) → finally replaced by a **terracotta 60/30/10 scheme** from a client mood photo: terracotta `#6A3323` (hero, work, services, about, contact) · terrazzo greys `#DCDCDC`/`#F2F2F2`/white (facts, process, CTA, form fields) · black `#1A1614` (buttons, marquee, footer, headings). Measured **61 / 29 / 10** without photos. Committed on branch **`terracotta-dark-palette`**. |
+| 32 | Certificates in About | Two Sketch Vlada School certificates (Interior sketching 2024, SketchUp on iPad 2026) as clickable thumbnails under the checks; they open in the shared lightbox (`PROJECTS.certs = {urls:[…]}`). |
+| 33 | Remove two photos | Seaside hotel 6/6 (double-height bedroom) and Rendered plans 11/11 (tropical bathroom): removed from `PROJECTS`, all 3 sizes deleted from `photo/`; card counters 6→5 and 11→10; facts counter 57→**55**. |
+| 34 | New email | **elena.rawsketch@proton.me** replaces lenasorochenk@gmail.com in the mobile menu, contact block, footer and the form's error messages (`book/consultation-form.js`). |
+| 35 | Service icons from client PNGs | Four colourful flat icons turned into **white line art** (outline pixels kept, fills dropped) and drawn with CSS masks in the palette colour. See §4.15. |
+| 36 | Mobile menu palette button | Icon only (no "Change site colours" text), in **one row with the language switch** on phones and tablets; slightly smaller language buttons below 600px so it fits at 320px. |
+| 37 | Make the site load faster (again) | Font Awesome (≈300 KB of fonts + CSS) replaced by the **26 icons actually used, inlined as CSS masks** (13 KB, same `<i class="fa-…">` markup). All 171 JPEGs (originals + both thumb folders + portrait + certificates) got **WebP copies (q 0.8, −31%)** and the page now references `.webp` (OG image stays JPEG). OG URLs fixed to the renamed repo. **First load: desktop 1362 → 848 KB, phone 976 → 604 KB.** See §4.16. |
 
 **Key decision:** the site must show the **real work**. Invented stats, testimonials and stock photos were removed rather than reworded.
 
@@ -43,22 +54,27 @@ Use this as the starting brief for the next portfolio or one-page site.
 ## 2. Final page structure
 
 ```
-nav (logo | links | EN/UA/CZ pill | CTA | burger ≤1080px)
-mobile menu (numbered links, language switch, CTA, email)
-hero (sticky; label "… · Czech Republic · Plzeň"; arched render + tilted floor-plan card)
-marquee + facts  ← slides over the hero              ~ wave ~
+nav (logo ELENA VISUALIZATION | links | palette button (favicon) | EN/CZ/UA pill | CTA | burger ≤1080px)
+mobile menu (numbered links, language switch + palette button in one row, CTA, email)
+hero (sticky; label "Visualization & sketching · Interiors · Exteriors · Landscape"; arched render + tilted floor-plan card)
+marquee + facts (6 · 55 · 3 · 1)  ← slides over the hero              ~ wave ~
 work: 5 project cards (lightbox) + Interiors Collection (3 fanned stacks)   ~ wave ~
-services (1 featured + 3)   ~ wave ~   process (4 steps)   ~ wave ~
-about (portrait JPEG, "I'm a sketch designer…")   ~ wave ~
-CTA   ~ wave ~   contact (email, WhatsApp, Plzeň; custom dropdown)   ~ wave ~
+services (1 featured + 3, line-art icons)   ~ wave ~   process (4 steps: brief → 3D → colour sketch → delivery)   ~ wave ~
+about (portrait, "I'm a visualizer and sketch artist…", 5 checks, 2 certificates)   ~ wave ~
+CTA (ghost "Sketches")   ~ wave ~   contact (email, WhatsApp, Plzeň; call-time picker; custom dropdown)   ~ wave ~
 footer (columns, "Scroll up" pill, copyright "…in the Czech Republic")
-lightbox (thumbnails, arrows, swipe, Esc, focus trap)
+lightbox (projects + certificates; thumbnails, arrows, swipe, Esc, focus trap)
 ```
 
-Current contact facts: **lenasorochenk@gmail.com** · WhatsApp **+420 728 256 152** (form notifications go to +420 728 345 904) · **Plzeň, Czech Republic** · Instagram **@elena.sketch** · Mon–Fri 9:00–18:00 CET.
+Live site: **https://tormoond.github.io/Elena/** (repo was renamed from `Elena-portfolio--2`; the git remote still uses the old name and GitHub redirects it, but Pages URLs do **not** redirect).
 
-Stack: one static `index.html` with no build step, plus `book/consultation-form.js` (form → Google Apps Script). Images: originals in `photo/<project>/`, 720px copies in `photo/thumbs/`, 420px copies in `photo/thumbs-sm/`. CDN libraries: Lenis 1.0.42, GSAP 3.12.2, AOS 2.3.1, Font Awesome 6.4. Fonts: Cormorant Garamond for headings, Jost for body text.
-Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
+Current contact facts: **elena.rawsketch@proton.me** · WhatsApp **+420 728 256 152** (form notifications go to +420 728 345 904) · **Plzeň, Czech Republic** · Instagram **@elena.sketch** · Mon–Fri 9:00–18:00 CET.
+
+Stack: one static `index.html` with no build step, plus `book/consultation-form.js` (form → Google Apps Script). Images: originals in `photo/<project>/`, 720px copies in `photo/thumbs/`, 420px copies in `photo/thumbs-sm/`, each as **.webp (used) + .jpg (kept for OG/fallback)**; certificates in `photo/certificates/`, service icons in `photo/icons/`. CDN libraries: Lenis 1.0.42, GSAP 3.12.2, AOS 2.3.1. Icons: 26 Font Awesome 6.4 SVGs inlined as CSS masks (no FA download). Fonts: Cormorant Garamond for headings, Jost for body text.
+
+Palettes (both defined as CSS variables; `html[data-palette=b]` = light):
+- **Light (default on load):** Powder Blue `#B8CEDC` dominant · Milk Foam `#F0EDE3` / `#F6F4EE` backgrounds · Espresso `#3E2926` text · Moss Green `#4F6E42` accent (`#3D5733` for small text on blue).
+- **Dark (toggle), 60/30/10:** terracotta `#6A3323` (`#5A2B1D` in services) · terrazzo greys `#DCDCDC` / `#F2F2F2` + white · black `#1A1614` accent; light terracotta `#C98D74` for footer headings.
 
 ---
 
@@ -174,6 +190,28 @@ Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
 - The strip scrolls sideways (`data-lenis-prevent`, hidden scrollbar, snap). The ‹ › buttons page by 80% and disable at the ends, and they hide when everything fits.
 - `window.dpSync()` is called from `render()`, so the days relabel on language change.
 - Screenshot it with `*{transition:none!important;animation:none!important}` in the throwaway copy, or the pill and slots are captured mid-animation.
+
+### 4.14 Two palettes + wave reveal
+- The default palette lives in `:root`; the second one is `html[data-palette=b]{…tokens…}` plus a block of `html[data-palette=b] …` overrides. Dark-only extras use `html:not([data-palette=b]) …`.
+- **Tokens are not enough** where the original CSS hard-codes `#fff` / `rgba(255,255,255,a)` for text on dark sections. List every rule with white text (grep) and override it per palette. Add `--on-accent` (text on accent buttons) and `--label` tokens so a light accent can take dark text.
+- A token can be re-scoped inside one section: `#work{--dark:#fff;--muted:rgba(255,255,255,.8)}` flips all text there; reset it again inside white controls (`.dp-card`, `.cselect-btn`). Watch for inline `style="color:var(--dark)"` waves inside that section.
+- Wave reveal: `document.startViewTransition(()=>apply(next))`, then on `ready` animate `clip-path: circle(0 at x y) → circle(r at x y)` on `::view-transition-new(root)` (`r = hypot(max(x,W-x), max(y,H-y))`). CSS: `::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}`. Fallback: a 600ms colour transition class. Reduced motion: switch instantly.
+- In the mobile menu: `setMenu(false)`, wait ~400ms (menu fade), then start the wave from the logo dot.
+- Don't let the "fade colours" helper class override `transform` transitions you still want (the button icon spin).
+- To default to the light palette, put `data-palette="b"` on `<html>` in the markup (no flash) and don't persist the choice.
+
+### 4.15 Line-art icons from colourful PNGs
+- C# (PowerShell `Add-Type`): scale to 256px, then per pixel `alpha = origAlpha × clamp((90 − luminance)/50)`, colour white. Dark outlines stay, fills vanish.
+- Draw with `background: var(--accent-soft); mask: var(--ico) center/contain no-repeat` and `style="--ico:url(photo/icons/x.png)"`, so the icon follows the palette.
+- **Masks with image URLs don't render from `file://`** in Chrome; test through Live Server / a local HTTP server. `data:` URI masks work everywhere.
+
+### 4.16 Page speed, round 2
+- **Icon fonts are the hidden weight**: Font Awesome pulled ≈300 KB for ~26 icons. Download only the used SVGs (`cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/svgs/{solid,regular,brands}/<name>.svg`), strip comments, and emit `.fa-name{--fa:url("data:image/svg+xml,…");width:<vbW/vbH>em}` with one shared rule `.fa-solid,.fa-regular,.fa-brands{display:inline-block;height:1em;vertical-align:-.125em;background-color:currentColor;mask:var(--fa) center/contain no-repeat}`. Markup and JS-built icons keep working. **Any rule that gave the `<i>` itself a background (a circle) must move to a wrapper span**, because the mask clips the background to the glyph.
+- **WebP without an encoder**: headless Chrome over CDP, page on the local server, `fetch → createImageBitmap → OffscreenCanvas.convertToBlob({type:'image/webp',quality:.8})` → base64 back to Node → write next to the JPEG. 171 files in one run, −31%. Keep JPEG for `og:image`.
+- Measure with CDP `Network.loadingFinished.encodedDataLength` (cache disabled) at 1440 and 390 (DPR 3).
+
+### 4.17 Measuring a colour ratio (e.g. 60/30/10)
+- Full-page screenshot via CDP (`captureBeyondViewport`, viewport 1440×900, AOS forced visible), then a C# pixel loop: classify each pixel as main / companion / accent / other (photos), and report the ratio **without photos**. Adjust which sections use which role until the numbers match.
 ---
 
 ## 5. Design rules applied (from the Owl-Listener skills pack)
@@ -224,16 +262,19 @@ Palette: terracotta `#C8693D`, cream `#F7F1E8` / `#FBF6EF`, dark `#171210`.
 
 ## 7. Open items on this project
 
-- [ ] **Barcelona leftovers** (EN/UA/CZ): the About text ("I work from Barcelona…", `about.p`) and the line under the CTA button (`cta.re`). Asked whether they should say the Czech Republic or Plzeň; waiting for an answer. (Footer tagline done, see 25.)
+- [ ] **Branches:** the terracotta dark palette and the later work (rows 31–37) are on `terracotta-dark-palette`. `main` (what Pages likely serves) still has the gold/Aloe/Tobacco dark palette. Decide what to merge.
+- [ ] **Leftover "interior design" wording after the rebrand:** footer tagline `foot.tag` ("Interior design and architectural visualization…"), meta/OG description ("Elena designs and draws interiors…"), the "Interiors Collection" title, the CTA button "Book your free intro call" (the text above it no longer mentions a call) — review with Elena.
+- [ ] Form backend notifications still go to the old Gmail (`NOTIFY_EMAIL` in `book/google-apps-script.gs`); change it if Elena wants form copies at the Proton address.
 - [ ] The "www.elenadesigns.com" link in the contact block points to the old domain. Remove it or replace it.
-- [ ] The stats block still says "Designer, from first sketch to final drawing" (`fact.4`). Decide whether it should match the new About heading.
-- [ ] **Deploy the form backend** (logged in as lenasorochenk@gmail.com): create a Google Sheet → Extensions → Apps Script → paste `book/google-apps-script.gs` → run `testSubmission` once to grant permissions → Deploy → Web app (Execute as: Me, Who has access: Anyone) → paste the `/exec` URL into `SCRIPT_URL` in `book/consultation-form.js`. For WhatsApp, get a CallMeBot key for +420 728 345 904 and save it as the Script Property `CALLMEBOT_APIKEY`. After any change to the `.gs` file, redeploy as a **new version** of the same deployment, or the URL keeps running the old code.
+- [ ] The dropdown in the form still uses the generic Font Awesome icons (couch, mug…), not the new line-art service icons.
+- [ ] Design-check warnings left standing: coloured glow under the language pill / day pill; "cream background" warning (client-chosen Milk Foam).
+- [ ] **Deploy the form backend** (logged in as lenasorochenk@gmail.com) — until `SCRIPT_URL` is filled in, **submitted requests go nowhere**: create a Google Sheet → Extensions → Apps Script → paste `book/google-apps-script.gs` → run `testSubmission` once to grant permissions → Deploy → Web app (Execute as: Me, Who has access: Anyone) → paste the `/exec` URL into `SCRIPT_URL` in `book/consultation-form.js`. For WhatsApp, get a CallMeBot key for +420 728 345 904 and save it as the Script Property `CALLMEBOT_APIKEY`. After any change to the `.gs` file, redeploy as a **new version** of the same deployment, or the URL keeps running the old code.
 - [ ] The footer Behance and LinkedIn links are `#`. They need real URLs.
 - [ ] `photo/elena.webp` (old cut-out portrait) is unused and can be deleted. `photo/POTFOLIO PHOTO.png` is the source of `elena-portrait.jpg`. `index.backup-webdesigner.html` holds the old version.
 - [ ] Ask Elena to confirm the project titles and descriptions, which were inferred from the images.
-- [ ] Possible next step: sharing previews (`og:image`) and a favicon. More speed: WebP/AVIF copies (needs a real encoder; System.Drawing can't write WebP) and self-hosting the fonts/libraries.
-- [ ] When new photos are added, regenerate both thumbnail folders (same script, `-Max 720 -Q 80` and `-Max 420 -Q 78`).
-- [x] Done: Plzeň location, WhatsApp, new email, hero label, About heading, copyright line, wave dividers, custom dropdown, footer "Scroll up", footer tagline, full mobile/tablet translation, EN · CZ · UA toggle order.
+- [ ] More speed if needed: a ~1000px image tier (desktop wide cards still pick the 1280px original), self-hosting fonts/libraries, `<link rel=icon>` for `favicon.ico`.
+- [ ] When new photos are added, regenerate both thumbnail folders (same script, `-Max 720 -Q 80` and `-Max 420 -Q 78`) **and the WebP copies** (§4.16), then reference the `.webp` files.
+- [x] Done: Plzeň location (Barcelona removed everywhere), WhatsApp, Proton email, rebrand copy, `fact.4`, About heading, copyright line, wave dividers, custom dropdown, footer "Scroll up", full mobile/tablet translation, EN · CZ · UA toggle order, browser-language default, two palettes + wave toggle, certificates, line-art service icons, icon-font removal, WebP, OG URLs.
 
 ---
 
