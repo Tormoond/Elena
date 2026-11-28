@@ -485,6 +485,19 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* About: certificates */
+.certs{margin:0 0 var(--s5)}
+.certs-label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:14px}
+.certs-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:560px}
+.cert{display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.cert img{display:block;width:100%;height:auto;aspect-ratio:1280/927;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 36px -18px rgba(0,0,0,.6);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.cert:hover img,.cert:focus-visible img{transform:translateY(-4px);box-shadow:0 26px 44px -18px rgba(0,0,0,.7)}
+.cert:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+.cert b{display:block;font-size:14px;font-weight:500;line-height:1.35}
+.cert small{display:block;margin-top:2px;font-size:12px;letter-spacing:.04em;opacity:.78}
+html[data-palette=b] .cert img{border-color:rgba(62,41,38,.16);box-shadow:0 18px 36px -20px rgba(62,41,38,.45)}
+html[data-palette=b] .cert small{opacity:.85}
+
 /* PALETTE TOGGLE (header button) */
 .pal-toggle{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;padding:2px;cursor:pointer;display:inline-flex;transition:border-color .3s,transform .3s var(--ease)}
 .pal-toggle:hover{border-color:var(--accent)}
@@ -796,6 +809,13 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
         <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c4">A fixed price and clear stages</span></li>
         <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c5">Working in English, Ukrainian and Czech</span></li>
       </ul>
+      <div class="certs">
+        <p class="certs-label" data-i18n="about.certs">Certificates</p>
+        <div class="certs-row">
+          <button type="button" class="cert" data-project="certs" data-index="0"><img src="photo/certificates/cert-interior-sketching.jpg" alt="" loading="lazy" decoding="async" width="1280" height="927"><span><b data-i18n="about.cert1">Interior Sketching: From Novice to Professional</b><small>Sketch Vlada School · 2024</small></span></button>
+          <button type="button" class="cert" data-project="certs" data-index="1"><img src="photo/certificates/cert-sketchup-ipad.jpg" alt="" loading="lazy" decoding="async" width="1280" height="926"><span><b data-i18n="about.cert2">SketchUp on iPad</b><small>Sketch Vlada School · 2026</small></span></button>
+        </div>
+      </div>
       <a href="#contact" class="btn btn-fill"><span data-i18n="about.btn">Tell me about your space</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
@@ -932,9 +952,10 @@ const PROJECTS={
   lake:{dir:'pansion',files:['18-13-40 (2)','18-13-40','18-13-41','18-13-42','18-13-43','18-13-44']},
   wood:{dir:'home in wood',files:['18-13-35','18-13-36','18-13-37','18-13-38','18-13-39','18-13-56','18-13-57 (2)']},
   plans:{dir:'2d plans',files:['18-13-26','18-13-27','18-13-27 (2)','18-13-28','18-13-30','18-13-31 (2)','18-13-31','18-13-32','18-13-33','18-13-34','18-14-00']},
+  certs:{urls:['photo/certificates/cert-interior-sketching.jpg','photo/certificates/cert-sketchup-ipad.jpg']},
   int:{dir:'oter works',files:['18-13-44 (2)','18-13-45','18-13-46','18-13-47 (2)','18-13-47','18-13-48','18-13-49 (2)','18-13-49','18-13-50','18-13-51','18-13-52 (2)','18-13-52','18-13-53','18-13-54','18-13-55 (2)','18-13-55','18-13-57','18-13-58','18-13-59','18-14-00 (2)','18-14-02']}
 };
-const src=(p,i,t)=>encodeURI(`photo/${t===2?'thumbs-sm/':t?'thumbs/':''}${PROJECTS[p].dir}/photo_2026-11-21_${PROJECTS[p].files[i]}.jpg`);
+const src=(p,i,t)=>PROJECTS[p].urls?PROJECTS[p].urls[i]:encodeURI(`photo/${t===2?'thumbs-sm/':t?'thumbs/':''}${PROJECTS[p].dir}/photo_2026-11-21_${PROJECTS[p].files[i]}.jpg`);
 
 /* interiors: 3 fanned stacks of 7 cards */
 const fans=document.getElementById('fans'), PER=7, total=PROJECTS.int.files.length;
@@ -994,7 +1015,7 @@ uk:{
 "proc.p4h":"Фінальні правки та передача","proc.p4p":"Вносимо необхідні корективи, після чого ви отримуєте готові скетчі чи візуалізації у високій якості.",
 "about.label":"Про мене","about.h":"Я візуалізаторка та скетчерка. Перетворюю ваші ідеї на виразні скетчі та візуалізації.","about.role":"Візуалізаторка · Скетчерка","about.alt":"Портрет Олени",
 "about.p":"Я Олена. Малюю інтер'єри, будинки та ландшафти у цифрі — у живописній, живій манері, що передає світло, фактуру й настрій простору. Працюю з Пльзеня (Чехія) з клієнтами та дизайнерами по всій Європі. Маю сертифікати з інтер'єрного скетчингу та 3D-моделювання у SketchUp.",
-"about.c1":"Ви напряму спілкуєтеся з авторкою, яка малює ваш простір","about.c2":"Точна геометрія: будую 3D-основу у SketchUp перед фінальним скетчем","about.c3":"Інтер'єри, будинки, ландшафти та комерційні простори (готелі, кав'ярні)","about.c4":"Фіксована ціна та зрозумілі етапи","about.c5":"Працюю англійською, українською та чеською",
+"about.c1":"Ви напряму спілкуєтеся з авторкою, яка малює ваш простір","about.c2":"Точна геометрія: будую 3D-основу у SketchUp перед фінальним скетчем","about.c3":"Інтер'єри, будинки, ландшафти та комерційні простори (готелі, кав'ярні)","about.c4":"Фіксована ціна та зрозумілі етапи","about.c5":"Працюю англійською, українською та чеською","about.certs":"Сертифікати","about.cert1":"Інтер'єрний скетчинг: від новачка до професіонала","about.cert2":"SketchUp на iPad","pj.certs.t":"Сертифікати",
 "about.btn":"Розкажіть про свій простір",
 "cta.label":"Готові почати?","cta.h":"Намалюймо ваш простір ще до будівництва.","cta.sub":"Надішліть план, референси або технічне завдання. Я ознайомлюся з матеріалами, уточню деталі та підготую для вас розрахунок вартості й термінів.","cta.btn":"Записатися на безкоштовну розмову","cta.re":"Відповідаю протягом робочого дня · Фіксована ціна · Пльзень, Чехія",
 "contact.h":"Зв'язатися","contact.ready":"Маєте простір, який хочете візуалізувати?","contact.area":"Я в Пльзені та працюю з власниками житла, архітекторами й готелями по всій Європі й за її межами.","contact.hours":"Пн–Пт, 9:00–18:00 CET","contact.loc":"Пльзень, Чехія",
@@ -1030,7 +1051,7 @@ cs:{
 "proc.p4h":"Finální úpravy a předání","proc.p4p":"Provedeme potřebné úpravy a poté obdržíte hotové skici nebo vizualizace ve vysoké kvalitě.",
 "about.label":"O mně","about.h":"Jsem vizualizérka a skicářka. Vaše nápady proměňuji ve výrazné skici a vizualizace.","about.role":"Vizualizérka · Skicářka","about.alt":"Portrét Eleny",
 "about.p":"Jsem Elena. Kreslím interiéry, domy a krajinu digitálně, živým malířským stylem, který zachytí světlo, texturu a náladu prostoru. Pracuji z Plzně s klienty a designéry po celé Evropě. Mám certifikáty z interiérového skicování a 3D modelování ve SketchUpu.",
-"about.c1":"Komunikujete přímo s autorkou, která váš prostor kreslí","about.c2":"Přesná geometrie: před finální skicou stavím 3D základ ve SketchUpu","about.c3":"Interiéry, domy, krajina a komerční prostory (hotely, kavárny)","about.c4":"Pevná cena a jasné fáze","about.c5":"Pracuji anglicky, ukrajinsky a česky",
+"about.c1":"Komunikujete přímo s autorkou, která váš prostor kreslí","about.c2":"Přesná geometrie: před finální skicou stavím 3D základ ve SketchUpu","about.c3":"Interiéry, domy, krajina a komerční prostory (hotely, kavárny)","about.c4":"Pevná cena a jasné fáze","about.c5":"Pracuji anglicky, ukrajinsky a česky","about.certs":"Certifikáty","about.cert1":"Interiérové skicování: od začátečníka po profesionála","about.cert2":"SketchUp na iPadu","pj.certs.t":"Certifikáty",
 "about.btn":"Povězte mi o svém prostoru",
 "cta.label":"Připraveni začít?","cta.h":"Nakresleme váš prostor dřív, než se postaví.","cta.sub":"Pošlete mi půdorys, reference nebo zadání. Prostuduji podklady, upřesním detaily a připravím pro vás odhad ceny a termínů.","cta.btn":"Domluvit úvodní hovor zdarma","cta.re":"Odpovídám do jednoho pracovního dne · Pevná cena · Plzeň, Česká republika",
 "contact.h":"Kontakt","contact.ready":"Máte prostor, který chcete vizualizovat?","contact.area":"Sídlím v Plzni a pracuji s majiteli domů, architekty a hotely po celé Evropě i mimo ni.","contact.hours":"Po–Pá, 9:00–18:00 SEČ","contact.loc":"Plzeň, Česká republika",
@@ -1049,7 +1070,7 @@ texts.forEach(el=>{ if(!(el.dataset.i18n in EN)) EN[el.dataset.i18n]=el.innerHTM
 alts.forEach(el=>EN[el.dataset.i18nAlt]=el.alt);
 const arias=[...document.querySelectorAll('[data-i18n-aria]')];
 arias.forEach(el=>{ if(!(el.dataset.i18nAria in EN)) EN[el.dataset.i18nAria]=el.getAttribute('aria-label'); });
-Object.assign(EN,{'a.menuClose':'Close menu','a.open':'Open','a.intof':'Interior {n} of {t}'});
+Object.assign(EN,{'pj.certs.t':'Certificates','a.menuClose':'Close menu','a.open':'Open','a.intof':'Interior {n} of {t}'});
 I18N.en=EN;
 let lang='en';
 const tr=k=>(I18N[lang]&&I18N[lang][k]!=null)?I18N[lang][k]:EN[k];
@@ -1112,7 +1133,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbThumbs=document.getElementById('lb-thumbs');
 const cur={p:null,i:0}; let lastFocus=null;
 function show(i){
-  const files=PROJECTS[cur.p].files, n=files.length;
+  const files=(PROJECTS[cur.p].files||PROJECTS[cur.p].urls), n=files.length;
   cur.i=(i+n)%n;
   lbImg.classList.add('loading');
   const pre=new Image(); pre.onload=pre.onerror=()=>{lbImg.src=pre.src;lbImg.classList.remove('loading')}; pre.src=src(cur.p,cur.i);
@@ -1125,7 +1146,7 @@ function show(i){
 }
 function openLb(p,i){
   cur.p=p; lastFocus=document.activeElement;
-  lbThumbs.innerHTML=PROJECTS[p].files.map((_,k)=>`<button type="button" data-k="${k}" aria-label="${k+1}"><img src="${src(p,k,2)}" alt="" loading="lazy" decoding="async"></button>`).join('');
+  lbThumbs.innerHTML=(PROJECTS[p].files||PROJECTS[p].urls).map((_,k)=>`<button type="button" data-k="${k}" aria-label="${k+1}"><img src="${src(p,k,2)}" alt="" loading="lazy" decoding="async"></button>`).join('');
   show(i||0);
   lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.classList.add('lb-lock');
   if(lenis) lenis.stop();
