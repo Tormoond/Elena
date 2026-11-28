@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELENA INTERIORS</title>
+<script>try{if(localStorage.getItem('elena-palette')==='b')document.documentElement.setAttribute('data-palette','b')}catch(e){}</script>
+<title>ELENA VISUALIZATION</title>
 <meta name="description" content="Elena designs and draws interiors and buildings: homes, hotels, cafés and guesthouses. Interior design, architectural visualization and rendered floor plans. Plzeň, Czech Republic, working worldwide.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ELENA INTERIORS">
-<meta property="og:title" content="ELENA INTERIORS">
+<meta property="og:site_name" content="ELENA VISUALIZATION">
+<meta property="og:title" content="ELENA VISUALIZATION">
 <meta property="og:description" content="Interior design, architectural visualization and rendered floor plans. Homes, hotels, cafés and guesthouses. Plzeň, Czech Republic, working worldwide.">
 <meta property="og:url" content="https://tormoond.github.io/Elena-portfolio--2/">
 <meta property="og:image" content="https://tormoond.github.io/Elena-portfolio--2/photo/thumbs/pansion/photo_2026-11-21_18-13-40%20(2).jpg">
@@ -484,6 +485,68 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
   .dp-time{animation:none}.dp-days.ready .dp-pill{transition:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* PALETTE TOGGLE (header button) */
+.pal-toggle{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;padding:5px;cursor:pointer;display:inline-flex;transition:border-color .3s,transform .3s var(--ease)}
+.pal-toggle:hover{border-color:var(--accent)}
+.pal-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pal-toggle span{display:block;width:100%;height:100%;border-radius:50%;background:conic-gradient(#B8CEDC 0 25%,#4F6E42 0 50%,#F0EDE3 0 75%,#3E2926 0);transition:transform .6s var(--ease)}
+html[data-palette=b] .pal-toggle span{background:conic-gradient(#1C1714 0 25%,#C8693D 0 50%,#F7F1E8 0 75%,#E9A27C 0);transform:rotate(180deg)}
+html.pal-anim,html.pal-anim *,html.pal-anim *::before,html.pal-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
+
+/* PALETTE B: Powder Blue · Milk Foam · Espresso · Moss Green */
+html[data-palette=b]{
+  --dark:#3E2926; --dark2:#B8CEDC; --dark3:#A8C2D3;
+  --accent:#4F6E42; --accent-rgb:79,110,66; --accent-deep:#3D5733; --accent-soft:#3D5733;
+  --cream:#F0EDE3; --cream2:#F6F4EE; --paper:#E6E1D4;
+  --text:#3E2926; --muted:#6B5A55; --line:rgba(62,41,38,.14);
+}
+html[data-palette=b] body{color:var(--text)}
+html[data-palette=b] #nav{color:#3E2926}
+html[data-palette=b] #nav.scrolled{background:rgba(184,206,220,.93);box-shadow:0 2px 24px rgba(62,41,38,.12)}
+html[data-palette=b] .pal-toggle,html[data-palette=b] .lang{border-color:rgba(62,41,38,.28)}
+html[data-palette=b] .lang button[aria-pressed=true]{color:#fff}
+html[data-palette=b] .burger span{background:#3E2926}
+html[data-palette=b] .to-top{border-color:rgba(62,41,38,.25);background:rgba(62,41,38,.04);color:#3E2926}
+html[data-palette=b] .to-top:hover{color:#fff}
+html[data-palette=b] #mobile-menu{background:radial-gradient(ellipse 80% 50% at 100% 0%,rgba(255,255,255,.4),transparent 70%),#B8CEDC;color:#3E2926}
+html[data-palette=b] .mm-links a{border-bottom-color:rgba(62,41,38,.12)}
+html[data-palette=b] .mm-label{color:rgba(62,41,38,.62)}
+html[data-palette=b] .mm-mail{color:rgba(62,41,38,.82)}
+html[data-palette=b] #hero{background:#B8CEDC;color:#3E2926}
+html[data-palette=b] #hero::before{background:radial-gradient(ellipse 60% 70% at 78% 45%,rgba(255,255,255,.45),transparent 70%),radial-gradient(rgba(62,41,38,.07) 1px,transparent 1px) 0 0/28px 28px}
+html[data-palette=b] .hero-sub{color:rgba(62,41,38,.86)}
+html[data-palette=b] .hero-tag{color:#fff}
+html[data-palette=b] .hero-tag small{color:rgba(255,255,255,.65)}
+html[data-palette=b] .hero-shade{background:#2C3A42}
+html[data-palette=b] .scroll-cue{color:rgba(62,41,38,.6)}
+html[data-palette=b] .scroll-cue::after{background:linear-gradient(rgba(62,41,38,.5),transparent)}
+html[data-palette=b] .on-dark .sub{color:rgba(62,41,38,.78)}
+html[data-palette=b] .btn-line{border-color:rgba(62,41,38,.55);color:#3E2926}
+html[data-palette=b] .btn-line::before{background:#3E2926}
+html[data-palette=b] .btn-line:hover{color:#F0EDE3}
+html[data-palette=b] #services{background:linear-gradient(180deg,#A8C2D3,#B8CEDC);color:#3E2926}
+html[data-palette=b] .service-card{background:rgba(255,255,255,.32);border-color:rgba(62,41,38,.12)}
+html[data-palette=b] .service-card:hover{background:rgba(255,255,255,.5)}
+html[data-palette=b] .service-card.featured{background:rgba(240,237,227,.78)}
+html[data-palette=b] .service-card p{color:rgba(62,41,38,.8)}
+html[data-palette=b] .service-card ul{color:rgba(62,41,38,.92)}
+html[data-palette=b] #about{background:#B8CEDC;color:#3E2926}
+html[data-palette=b] .about-photo{background:linear-gradient(170deg,#DDE7EE 0%,#4F6E42 75%,#3D5733 100%)}
+html[data-palette=b] .about-copy p.lead{color:rgba(62,41,38,.86)}
+html[data-palette=b] .checks li{color:rgba(62,41,38,.92)}
+html[data-palette=b] #process,html[data-palette=b] #contact{background:#FBFAF6}
+html[data-palette=b] #cta{background:radial-gradient(rgba(62,41,38,.04) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(180deg,#F0EDE3,#E6E1D4)}
+html[data-palette=b] footer{background:#B8CEDC;color:#3E2926}
+html[data-palette=b] .wave[style="color:var(--dark)"]{color:#B8CEDC!important}
+html[data-palette=b] .f-brand p{color:rgba(62,41,38,.72)}
+html[data-palette=b] .social a{color:rgba(62,41,38,.8)}
+html[data-palette=b] footer ul{color:rgba(62,41,38,.82)}
+html[data-palette=b] footer ul a:hover{color:#3E2926}
+html[data-palette=b] .f-bottom{border-top-color:rgba(62,41,38,.12);color:rgba(62,41,38,.62)}
+html[data-palette=b] .foot-top{border-color:rgba(62,41,38,.22);background:rgba(62,41,38,.04);color:#3E2926}
+html[data-palette=b] .foot-top i{color:#fff}
+html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color:#fff}
 </style>
 </head>
 <body>
@@ -497,7 +560,7 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
 <nav id="nav" data-i18n-aria="a.main" aria-label="Main">
   <div class="wrap">
     <div class="nav-left">
-      <a href="#hero" class="brand"><span class="dot"></span>ELENA<small>INTERIORS</small></a>
+      <a href="#hero" class="brand"><span class="dot"></span>ELENA<small>VISUALIZATION</small></a>
     </div>
     <ul class="nav-links">
       <li><a href="#work" data-i18n="nav.work">Work</a></li>
@@ -506,6 +569,7 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
       <li><a href="#about" data-i18n="nav.about">About</a></li>
     </ul>
     <div class="nav-right">
+      <button type="button" class="pal-toggle" aria-pressed="false" data-i18n-aria="a.palette" aria-label="Switch colour palette" title="Switch colour palette"><span aria-hidden="true"></span></button>
       <div class="lang" role="group" data-i18n-aria="mm.lang" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="cs" aria-pressed="false">CZ</button>
@@ -540,12 +604,12 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
 <header id="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy on-dark">
-      <p class="label hero-in" data-i18n="hero.label">Interior design &amp; visualization · Czech Republic · Plzeň</p>
+      <p class="label hero-in" data-i18n="hero.label">Visualization &amp; sketching · Interiors · Exteriors · Landscape</p>
       <h1 class="hero-headline hero-in" data-i18n="hero.h">Spaces with <em>soul</em>, drawn before they're built.</h1>
-      <p class="hero-sub hero-in" data-i18n="hero.sub">I'm Elena, an interior designer and architectural visualizer. I design homes, hotels and cafés, and draw them so you can walk through them before the first wall goes up.</p>
+      <p class="hero-sub hero-in" data-i18n="hero.sub">I'm Elena, a visualizer and sketch artist. I create vivid sketches and visualizations of houses, interiors, architecture and landscapes based on your ideas, so you can see the space before any work begins.</p>
       <div class="hero-ctas hero-in">
-        <a href="#work" class="btn btn-fill"><span data-i18n="hero.btn1">See the projects</span> <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-        <a href="#contact" class="btn btn-line"><span data-i18n="hero.btn2">Talk about your space</span></a>
+        <a href="#work" class="btn btn-fill"><span data-i18n="hero.btn1">View my work</span> <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        <a href="#contact" class="btn btn-line"><span data-i18n="hero.btn2">Discuss a project</span></a>
       </div>
     </div>
     <div class="hero-art">
@@ -570,9 +634,9 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
 <section id="facts" data-i18n-aria="a.glance" aria-label="At a glance">
   <div class="wrap facts">
     <div class="fact"><div class="num"><span class="counter" data-target="6">6</span></div><div class="lbl" data-i18n="fact.1">Featured projects</div></div>
-    <div class="fact"><div class="num"><span class="counter" data-target="57">57</span></div><div class="lbl" data-i18n="fact.2">Drawings &amp; renders in this portfolio</div></div>
+    <div class="fact"><div class="num"><span class="counter" data-target="57">57</span></div><div class="lbl" data-i18n="fact.2">Sketches &amp; visualizations in this portfolio</div></div>
     <div class="fact"><div class="num"><span class="counter" data-target="3">3</span></div><div class="lbl" data-i18n="fact.3">Working languages</div></div>
-    <div class="fact"><div class="num"><span class="counter" data-target="1">1</span></div><div class="lbl" data-i18n="fact.4">Designer, from first sketch to final drawing</div></div>
+    <div class="fact"><div class="num"><span class="counter" data-target="1">1</span></div><div class="lbl" data-i18n="fact.4">Visualization &amp; sketches, from idea to finished image</div></div>
   </div>
   <svg class="wave" style="color:var(--cream2)" aria-hidden="true" focusable="false"><use href="#wave-shape"/></svg>
 </section>
@@ -583,37 +647,37 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
     <div class="sec-head">
       <p class="label" data-i18n="work.label">Selected work</p>
       <h2 class="h-sec" data-i18n="work.h">Hotels, homes and every room in between.</h2>
-      <p class="sub" data-i18n="work.sub">Open any project to see the full set of drawings, from site plan to the last detail.</p>
+      <p class="sub" data-i18n="work.sub">Open any project to explore a series of sketches and visualizations, from the overall view to the atmosphere in the details.</p>
     </div>
     <div class="work-grid">
       <button type="button" class="card wide" data-project="hotel" data-aos="fade-up">
         <div class="card-media"><img src="photo/thumbs/hotel/photo_2026-11-21_18-13-14.jpg" srcset="photo/thumbs/hotel/photo_2026-11-21_18-13-14.jpg 720w, photo/hotel/photo_2026-11-21_18-13-14.jpg 1280w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 58vw" alt="Terraced hotel balconies overlooking a beach and pools" data-i18n-alt="alt.hotel" loading="lazy" width="1280" height="839" decoding="async">
           <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>6</span>
-          <span class="card-open"><span data-i18n="work.open">Open project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
-        <div class="card-body"><span class="card-cat" data-i18n="pj.hotel.c">Hospitality · Architecture &amp; interiors</span><h3 data-i18n="pj.hotel.t">Seaside Resort Hotel</h3><p data-i18n="pj.hotel.d">A terraced beach hotel: the masterplan, pool gardens, the lobby lounge and a double-height suite.</p></div>
+          <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+        <div class="card-body"><span class="card-cat" data-i18n="pj.hotel.c">Hospitality · Visualization &amp; sketches</span><h3 data-i18n="pj.hotel.t">Seaside Resort Hotel</h3><p data-i18n="pj.hotel.d">A series of visualizations of a terraced beach hotel: an overall view of the grounds, pool gardens, the lobby lounge and a double-height suite.</p></div>
       </button>
       <button type="button" class="card mid" data-project="h92" data-aos="fade-up" data-aos-delay="80">
         <div class="card-media"><img src="photo/thumbs/Hotel%2092/photo_2026-11-21_18-14-04.jpg" srcset="photo/thumbs/Hotel%2092/photo_2026-11-21_18-14-04.jpg 570w, photo/Hotel%2092/photo_2026-11-21_18-14-04.jpg 1014w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 42vw" alt="Hotel 92 bar with dark wood, bottles and an arched window" data-i18n-alt="alt.h92" loading="lazy" width="1014" height="1280" style="object-position:center 30%" decoding="async">
           <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>6</span>
-          <span class="card-open"><span data-i18n="work.open">Open project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+          <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
         <div class="card-body"><span class="card-cat" data-i18n="pj.h92.c">Hospitality · Interiors</span><h3 data-i18n="pj.h92.t">Hotel 92</h3><p data-i18n="pj.h92.d">A boutique hotel in a brick townhouse, with a bar, a bakery café and a library lounge.</p></div>
       </button>
       <button type="button" class="card" data-project="lake" data-aos="fade-up">
         <div class="card-media"><img src="photo/thumbs/pansion/photo_2026-11-21_18-13-40%20(2).jpg" srcset="photo/thumbs/pansion/photo_2026-11-21_18-13-40%20(2).jpg 720w, photo/pansion/photo_2026-11-21_18-13-40%20(2).jpg 1280w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 34vw" alt="Aerial view of a guesthouse village on a mountain lake" data-i18n-alt="alt.lake" loading="lazy" width="1280" height="927" decoding="async">
           <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>6</span>
-          <span class="card-open"><span data-i18n="work.open">Open project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+          <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
         <div class="card-body"><span class="card-cat" data-i18n="pj.lake.c">Hospitality · Architecture</span><h3 data-i18n="pj.lake.t">Mountain Lake Retreat</h3><p data-i18n="pj.lake.d">A guesthouse village on a mountain lake: the site plan, timber cabins and glass-walled common rooms.</p></div>
       </button>
       <button type="button" class="card" data-project="wood" data-aos="fade-up" data-aos-delay="80">
         <div class="card-media"><img src="photo/thumbs/home%20in%20wood/photo_2026-11-21_18-13-38.jpg" srcset="photo/thumbs/home%20in%20wood/photo_2026-11-21_18-13-38.jpg 720w, photo/home%20in%20wood/photo_2026-11-21_18-13-38.jpg 1280w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 34vw" alt="Modern two-storey house among misty pine trees" data-i18n-alt="alt.house" loading="lazy" width="1280" height="777" decoding="async">
           <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>7</span>
-          <span class="card-open"><span data-i18n="work.open">Open project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+          <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
         <div class="card-body"><span class="card-cat" data-i18n="pj.wood.c">Residential · Architecture &amp; interiors</span><h3 data-i18n="pj.wood.t">House in the Forest</h3><p data-i18n="pj.wood.d">A family house on a wooded slope, shown in section, from the terrace and room by room.</p></div>
       </button>
       <button type="button" class="card" data-project="plans" data-aos="fade-up" data-aos-delay="160">
         <div class="card-media"><img src="photo/thumbs/2d%20plans/photo_2026-11-21_18-13-27.jpg" srcset="photo/thumbs/2d%20plans/photo_2026-11-21_18-13-27.jpg 720w, photo/2d%20plans/photo_2026-11-21_18-13-27.jpg 1280w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 34vw" alt="Rendered floor plan of a house with garage and open living area" data-i18n-alt="alt.plans" loading="lazy" width="1280" height="926" decoding="async">
           <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>11</span>
-          <span class="card-open"><span data-i18n="work.open">Open project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+          <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
         <div class="card-body"><span class="card-cat" data-i18n="pj.plans.c">Plans · Apartments &amp; houses</span><h3 data-i18n="pj.plans.t">Rendered Floor Plans</h3><p data-i18n="pj.plans.d">Apartments and houses drawn from above, furnished and textured so every room reads at a glance.</p></div>
       </button>
 
@@ -637,34 +701,33 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
   <div class="wrap">
     <div class="sec-head">
       <p class="label" data-i18n="svc.label">What I do</p>
-      <h2 class="h-sec" data-i18n="svc.h">From the first plan to the final view.</h2>
-      <p class="sub" data-i18n="svc.sub">Four ways I help homeowners, architects and hoteliers see a space before it exists. Most projects combine two or three.</p>
+      <h2 class="h-sec" data-i18n="svc.h">From the first idea to a vivid visualization.</h2>
+      <p class="sub" data-i18n="svc.sub">Four ways I help designers, architects and owners see a future space before it is built. Most projects combine two or three.</p>
     </div>
     <div class="svc-grid">
       <article class="service-card featured" data-aos="fade-up">
         <span class="popular" data-i18n="svc.popular">Most requested</span>
         <div class="icon-box"><i class="fa-solid fa-couch" aria-hidden="true"></i></div>
-        <h3 data-i18n="svc.s1h">Interior Design</h3>
-        <p data-i18n="svc.s1p">A complete concept for your home or apartment: layout, materials, lighting and furniture, drawn room by room.</p>
+        <h3 data-i18n="svc.s1h">Interior Visualization</h3>
+        <p data-i18n="svc.s1p">Realistic, atmospheric interior images based on your concept, plan or references, room by room.</p>
         <ul>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1a">Furnished floor plan and zoning</span></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1b">Painted views of every key room</span></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1c">Materials, colours and lighting chosen</span></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1d">Two rounds of revisions included</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1a">Key views of every room visualized</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1b">Mood, light, textures and materials brought to life</span></li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="svc.s1c">Working from your drawings and moodboards</span></li>
         </ul>
         <a href="#contact" class="more" data-svc="0" data-i18n="svc.more">Ask about this →</a>
         <div class="feat-img"><img src="photo/thumbs/home%20in%20wood/photo_2026-11-21_18-13-37.jpg" srcset="photo/thumbs/home%20in%20wood/photo_2026-11-21_18-13-37.jpg 720w, photo/home%20in%20wood/photo_2026-11-21_18-13-37.jpg 1280w" sizes="(max-width:768px) 100vw, 40vw" alt="Living room with a cream sofa, marble wall and dark blue shelving" data-i18n-alt="alt.feat" loading="lazy" width="1280" height="775" decoding="async"></div>
       </article>
       <article class="service-card" data-aos="fade-up" data-aos-delay="80">
         <div class="icon-box"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i></div>
-        <h3 data-i18n="svc.s2h">Hospitality Interiors</h3>
-        <p data-i18n="svc.s2p">Hotels, cafés, bars and guesthouses with a clear mood, designed for guests and workable for staff.</p>
+        <h3 data-i18n="svc.s2h">Commercial Space Visualization</h3>
+        <p data-i18n="svc.s2p">Concept visualizations for hotels, cafés, bars and guesthouses that capture the atmosphere and mood of the venue, for pitching an idea or attracting investors.</p>
         <a href="#contact" class="more" data-svc="1" data-i18n="svc.more">Ask about this →</a>
       </article>
       <article class="service-card" data-aos="fade-up" data-aos-delay="160">
         <div class="icon-box"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
-        <h3 data-i18n="svc.s3h">Architectural Visualization</h3>
-        <p data-i18n="svc.s3p">Exteriors, site plans and sections that show a building in its landscape, for clients, investors and presentations.</p>
+        <h3 data-i18n="svc.s3h">Architectural &amp; Landscape Visualization</h3>
+        <p data-i18n="svc.s3p">Visualizations of facades, houses, cottages and landscapes in their surroundings: striking views for presenting to clients, developers and investors.</p>
         <a href="#contact" class="more" data-svc="2" data-i18n="svc.more">Ask about this →</a>
       </article>
       <article class="service-card" data-aos="fade-up" data-aos-delay="240">
@@ -683,14 +746,14 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
   <div class="wrap">
     <div class="sec-head">
       <p class="label" data-i18n="proc.label">How we work</p>
-      <h2 class="h-sec" data-i18n="proc.h" style="color:var(--dark)">Four steps from first call to final drawings.</h2>
-      <p class="sub" data-i18n="proc.sub">You always know what you'll receive next, and nothing is final until you're happy with it.</p>
+      <h2 class="h-sec" data-i18n="proc.h" style="color:var(--dark)">Four steps from brief to finished sketch.</h2>
+      <p class="sub" data-i18n="proc.sub">You always know what stage the work is at, and you approve the views before the final rendering.</p>
     </div>
     <div class="steps">
-      <div class="process-step" data-aos="fade-up"><div class="step-num">01</div><h3 data-i18n="proc.p1h">Brief &amp; measurements</h3><p data-i18n="proc.p1p">A call about how you live, or how your guests should feel, plus the plans or measurements of the space.</p></div>
-      <div class="process-step" data-aos="fade-up" data-aos-delay="80"><div class="step-num">02</div><h3 data-i18n="proc.p2h">Layout</h3><p data-i18n="proc.p2p">A furnished floor plan with zones and circulation, so we agree on how the space works before how it looks.</p></div>
-      <div class="process-step" data-aos="fade-up" data-aos-delay="160"><div class="step-num">03</div><h3 data-i18n="proc.p3h">Concept &amp; views</h3><p data-i18n="proc.p3p">Materials, colour and light, drawn as views of each key room. Two rounds of revisions are included.</p></div>
-      <div class="process-step" data-aos="fade-up" data-aos-delay="240"><div class="step-num">04</div><h3 data-i18n="proc.p4h">Final set</h3><p data-i18n="proc.p4p">The approved plans and views as high-resolution files, ready for your builder, your team or your listing.</p></div>
+      <div class="process-step" data-aos="fade-up"><div class="step-num">01</div><h3 data-i18n="proc.p1h">Brief &amp; requirements</h3><p data-i18n="proc.p1p">You send a furniture layout plan, ceiling heights, windows and doors, photos or links to furniture and a short description of the mood. I study everything and clarify the details.</p></div>
+      <div class="process-step" data-aos="fade-up" data-aos-delay="80"><div class="step-num">02</div><h3 data-i18n="proc.p2h">3D model &amp; choice of views</h3><p data-i18n="proc.p2p">I build a basic 3D model of the space and send several viewpoint options, so you can choose the best angles for the sketches.</p></div>
+      <div class="process-step" data-aos="fade-up" data-aos-delay="160"><div class="step-num">03</div><h3 data-i18n="proc.p3h">Colour sketch rendering</h3><p data-i18n="proc.p3p">I develop the chosen views in detail, adding light, shadows, material textures, furniture and the mood of the space.</p></div>
+      <div class="process-step" data-aos="fade-up" data-aos-delay="240"><div class="step-num">04</div><h3 data-i18n="proc.p4h">Final revisions &amp; delivery</h3><p data-i18n="proc.p4p">We make any necessary adjustments, and then you receive the finished sketches or visualizations in high quality.</p></div>
     </div>
   </div>
   <svg class="wave flip" style="color:var(--dark2)" aria-hidden="true" focusable="false"><use href="#wave-shape"/></svg>
@@ -701,17 +764,17 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
   <div class="wrap about-grid">
     <div class="about-photo" data-aos="fade-up">
       <img src="photo/elena-portrait.jpg" alt="Portrait of Elena" data-i18n-alt="about.alt" loading="lazy" decoding="async" width="587" height="785">
-      <div class="about-sign"><span data-i18n="about.name">Elena</span><small data-i18n="about.role">Interior designer</small></div>
+      <div class="about-sign"><span data-i18n="about.name">Elena</span><small data-i18n="about.role">Visualizer · Sketch artist</small></div>
     </div>
     <div class="about-copy">
       <p class="label" data-i18n="about.label">About me</p>
-      <h2 class="h-sec" data-i18n="about.h">I&#39;m a sketch designer. From the first sketch to the final drawing on your project.</h2>
-      <p class="lead" data-i18n="about.p">I'm Elena. I draw interiors and buildings by hand and digitally, in a painterly style that shows light, texture and mood, not just walls. I work from Barcelona with clients across Europe.</p>
+      <h2 class="h-sec" data-i18n="about.h">I&#39;m a visualizer and sketch artist. I turn your ideas into vivid sketches and visualizations.</h2>
+      <p class="lead" data-i18n="about.p">I'm Elena. I draw interiors, houses and landscapes digitally, in a lively, painterly style that captures the light, texture and mood of a space. I work from Plzeň (Czech Republic) with clients and designers across Europe. I hold certificates in interior sketching and 3D modelling in SketchUp.</p>
       <ul class="checks">
-        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c1">You talk to the person drawing your space, every time</span></li>
-        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c2">Layout first: every room has to work before it looks good</span></li>
-        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c3">Homes, hotels, cafés and guesthouses</span></li>
-        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c4">A fixed project price, agreed before we start</span></li>
+        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c1">You talk directly to the artist who draws your space</span></li>
+        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c2">Accurate geometry: I build a 3D base in SketchUp before the final sketch</span></li>
+        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c3">Interiors, houses, landscapes and commercial spaces (hotels, cafés)</span></li>
+        <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c4">A fixed price and clear stages</span></li>
         <li><span class="ck"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span data-i18n="about.c5">Working in English, Ukrainian and Czech</span></li>
       </ul>
       <a href="#contact" class="btn btn-fill"><span data-i18n="about.btn">Tell me about your space</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -722,13 +785,13 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
 
 <!-- CTA -->
 <section id="cta">
-  <div class="ghost" aria-hidden="true" data-i18n="cta.ghost">Interiors</div>
+  <div class="ghost" aria-hidden="true" data-i18n="cta.ghost">Sketches</div>
   <div class="wrap cta-inner">
     <p class="label" data-aos="fade-up" data-i18n="cta.label">Ready to start?</p>
     <h2 class="h-sec" data-aos="fade-up" data-aos-delay="80" data-i18n="cta.h">Let's draw your space before it's built.</h2>
-    <p class="sub" data-aos="fade-up" data-aos-delay="160" data-i18n="cta.sub">Send me a plan, a photo or just an idea. You'll get a free 30 minute call and a clear proposal within a week.</p>
+    <p class="sub" data-aos="fade-up" data-aos-delay="160" data-i18n="cta.sub">Send me a plan, references or a brief. I will review the materials, clarify the details and prepare a cost and timeline estimate for you.</p>
     <a href="#contact" class="btn btn-fill"><span data-i18n="cta.btn">Book your free intro call</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-    <p class="reassure" data-i18n="cta.re">Replies within one working day · Fixed project pricing · Based in Barcelona</p>
+    <p class="reassure" data-i18n="cta.re">Replies within one working day · Fixed project pricing · Plzeň, Czech Republic</p>
   </div>
   <svg class="wave flip" style="color:#fff" aria-hidden="true" focusable="false"><use href="#wave-shape"/></svg>
 </section>
@@ -776,9 +839,9 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
         <div class="field">
           <span id="service-label" data-i18n="form.service">What do you need?</span>
           <select name="service" id="service" class="native-select" tabindex="-1" aria-hidden="true">
-            <option data-icon="fa-couch" data-i18n="svc.s1h">Interior Design</option>
-            <option data-icon="fa-mug-saucer" data-i18n="svc.s2h">Hospitality Interiors</option>
-            <option data-icon="fa-mountain-sun" data-i18n="svc.s3h">Architectural Visualization</option>
+            <option data-icon="fa-couch" data-i18n="svc.s1h">Interior Visualization</option>
+            <option data-icon="fa-mug-saucer" data-i18n="svc.s2h">Commercial Space Visualization</option>
+            <option data-icon="fa-mountain-sun" data-i18n="svc.s3h">Architectural &amp; Landscape Visualization</option>
             <option data-icon="fa-ruler-combined" data-i18n="pj.plans.t">Rendered Floor Plans</option>
             <option data-icon="fa-circle-question" data-i18n="form.notsure">Not sure yet</option>
           </select>
@@ -807,9 +870,9 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
       <div class="social"><a href="https://instagram.com/elena.sketch" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="Behance"><i class="fa-brands fa-behance"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
     </div>
     <div><h4 data-i18n="foot.svc">Services</h4><ul>
-      <li><a href="#services" data-i18n="svc.s1h">Interior Design</a></li>
-      <li><a href="#services" data-i18n="svc.s2h">Hospitality Interiors</a></li>
-      <li><a href="#services" data-i18n="svc.s3h">Architectural Visualization</a></li>
+      <li><a href="#services" data-i18n="svc.s1h">Interior Visualization</a></li>
+      <li><a href="#services" data-i18n="svc.s2h">Commercial Space Visualization</a></li>
+      <li><a href="#services" data-i18n="svc.s3h">Architectural &amp; Landscape Visualization</a></li>
       <li><a href="#services" data-i18n="pj.plans.t">Rendered Floor Plans</a></li></ul></div>
     <div><h4 data-i18n="foot.contact">Contact</h4><ul>
       <li><a href="mailto:lenasorochenk@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>lenasorochenk@gmail.com</a></li>
@@ -884,81 +947,81 @@ for(let g=0;g<Math.ceil(total/PER);g++){
 /* ---------- i18n ---------- */
 const I18N={
 uk:{
-"title":"ELENA INTERIORS",
-"a.skip":"Перейти до проєктів","a.scroll":"Гортайте","cta.ghost":"Інтер'єри","about.name":"Олена","a.main":"Головне меню","a.glance":"Коротко","a.menu":"Меню","a.menuClose":"Закрити меню","a.mobile":"Мобільне меню","a.close":"Закрити","a.prev":"Попереднє фото","a.next":"Наступне фото","a.open":"Відкрити:","a.intof":"Інтер'єр {n} з {t}","alt.hero1":"Дерев'яний пансіонат над гірським озером, мальована візуалізація","alt.hero2":"Кольоровий план квартири з двома спальнями","alt.hotel":"Терасні балкони готелю з видом на пляж і басейни","alt.h92":"Бар Hotel 92 з темним деревом, пляшками й арковим вікном","alt.lake":"Вигляд згори на пансіонат-селище біля гірського озера","alt.house":"Сучасний двоповерховий будинок серед туманних сосен","alt.plans":"Кольоровий план будинку з гаражем і відкритою вітальнею","alt.feat":"Вітальня з кремовим диваном, мармуровою стіною й темно-синіми полицями",
+"title":"ELENA VISUALIZATION",
+"a.palette":"Змінити кольорову палітру","a.skip":"Перейти до проєктів","a.scroll":"Гортайте","cta.ghost":"Скетчі","about.name":"Олена","a.main":"Головне меню","a.glance":"Коротко","a.menu":"Меню","a.menuClose":"Закрити меню","a.mobile":"Мобільне меню","a.close":"Закрити","a.prev":"Попереднє фото","a.next":"Наступне фото","a.open":"Відкрити:","a.intof":"Інтер'єр {n} з {t}","alt.hero1":"Дерев'яний пансіонат над гірським озером, мальована візуалізація","alt.hero2":"Кольоровий план квартири з двома спальнями","alt.hotel":"Терасні балкони готелю з видом на пляж і басейни","alt.h92":"Бар Hotel 92 з темним деревом, пляшками й арковим вікном","alt.lake":"Вигляд згори на пансіонат-селище біля гірського озера","alt.house":"Сучасний двоповерховий будинок серед туманних сосен","alt.plans":"Кольоровий план будинку з гаражем і відкритою вітальнею","alt.feat":"Вітальня з кремовим диваном, мармуровою стіною й темно-синіми полицями",
 "nav.work":"Проєкти","nav.services":"Послуги","nav.process":"Процес","nav.about":"Про мене","nav.cta":"Обговорити проєкт","nav.top":"Нагору","mm.lang":"Мова",
-"hero.label":"Дизайн інтер'єрів і візуалізація · Чехія · Пльзень",
+"hero.label":"Візуалізація та скетчінг · Інтер'єри · Екстер'єри · Ландшафт",
 "hero.h":"Простори з <em>душею</em>, намальовані ще до будівництва.",
-"hero.sub":"Я Олена, дизайнерка інтер'єрів і архітектурна візуалізаторка. Проєктую будинки, готелі й кав'ярні та малюю їх так, щоб ви могли пройтися ними ще до того, як з'явиться перша стіна.",
-"hero.btn1":"Переглянути проєкти","hero.btn2":"Обговорити ваш простір","hero.badge":"Приймаю проєкти на 2027","hero.tagk":"Вибраний проєкт",
-"fact.1":"Проєктів у портфоліо","fact.2":"Креслень і візуалізацій у портфоліо","fact.3":"Мови роботи","fact.4":"Дизайнерка від першого ескізу до фінального креслення",
-"work.label":"Вибрані роботи","work.h":"Готелі, будинки й кожна кімната між ними.","work.sub":"Відкрийте будь-який проєкт, щоб побачити всі креслення: від генплану до останньої деталі.","work.open":"Відкрити проєкт",
-"pj.hotel.t":"Готель на узбережжі","pj.hotel.c":"Гостинність · Архітектура та інтер'єри","pj.hotel.d":"Терасний пляжний готель: генплан, сади з басейнами, лаунж у лобі та двосвітловий номер.",
+"hero.sub":"Я Олена — візуалізаторка та скетчерка. Створюю живі скетчі й візуалізації будинків, інтер'єрів, архітектури та ландшафтів за вашими ідеями, щоб ви побачили простір ще до початку робіт.",
+"hero.btn1":"Переглянути роботи","hero.btn2":"Обговорити проєкт","hero.badge":"Приймаю проєкти на 2027","hero.tagk":"Вибраний проєкт",
+"fact.1":"Проєктів у портфоліо","fact.2":"Скетчів і візуалізацій у портфоліо","fact.3":"Мови роботи","fact.4":"Візуалізація та скетчі від ідеї до готового образу",
+"work.label":"Вибрані роботи","work.h":"Готелі, будинки й кожна кімната між ними.","work.sub":"Відкрийте будь-який проєкт, щоб роздивитися серію скетчів та візуалізацій: від загального ракурсу до атмосфери в деталях.","work.open":"Дивитись візуалізації",
+"pj.hotel.t":"Готель на узбережжі","pj.hotel.c":"Гостинність · Візуалізація та скетчі","pj.hotel.d":"Серія візуалізацій терасного пляжного готелю: загальний вигляд території, сади з басейнами, лаунж у лобі та двосвітловий номер.",
 "pj.h92.t":"Hotel 92","pj.h92.c":"Гостинність · Інтер'єри","pj.h92.d":"Бутик-готель у цегляному міському будинку з баром, кав'ярнею-пекарнею та лаунжем-бібліотекою.",
 "pj.lake.t":"Пансіонат біля гірського озера","pj.lake.c":"Гостинність · Архітектура","pj.lake.d":"Пансіонат на березі гірського озера: генплан, дерев'яні будиночки та засклені спільні зали.",
 "pj.wood.t":"Будинок у лісі","pj.wood.c":"Житло · Архітектура та інтер'єри","pj.wood.d":"Сімейний будинок на лісистому схилі: розріз, тераса і кожна кімната окремо.",
 "pj.plans.t":"Кольорові плани","pj.plans.c":"Плани · Квартири та будинки","pj.plans.d":"Квартири й будинки згори, з меблями та фактурами, щоб кожну кімнату було зрозуміло з першого погляду.",
 "pj.int.t":"Колекція інтер'єрів","pj.int.c":"Житло та гостинність · 21 вид","pj.int.d":"Вітальні, спальні, дитячі, кухні та кілька ресторанів. Наведіть або торкніться стосу, щоб розкрити віяло, і натисніть на будь-який вид, щоб збільшити.",
-"svc.label":"Що я роблю","svc.h":"Від першого плану до фінальної візуалізації.","svc.sub":"Чотири способи, якими я допомагаю власникам, архітекторам і готельєрам побачити простір ще до того, як він з'явиться. Більшість проєктів поєднують два-три з них.",
-"svc.popular":"Найчастіше замовляють","svc.s1h":"Дизайн інтер'єру","svc.s1p":"Повна концепція для вашого будинку чи квартири: планування, матеріали, світло й меблі, кімната за кімнатою.",
-"svc.s1a":"План з меблюванням і зонуванням","svc.s1b":"Мальовані візуалізації кожної ключової кімнати","svc.s1c":"Підбір матеріалів, кольорів і світла","svc.s1d":"Два раунди правок включено",
-"svc.more":"Запитати про це →","svc.s2h":"Інтер'єри для гостинності","svc.s2p":"Готелі, кав'ярні, бари й пансіонати з виразним настроєм: затишні для гостей і зручні для персоналу.",
-"svc.s3h":"Архітектурна візуалізація","svc.s3p":"Екстер'єри, генплани й розрізи, що показують будівлю в її ландшафті, для клієнтів, інвесторів і презентацій.",
+"svc.label":"Що я роблю","svc.h":"Від першої ідеї до виразної візуалізації.","svc.sub":"Чотири способи, якими я допомагаю дизайнерам, архітекторам і власникам побачити майбутній простір ще до реалізації. Більшість проєктів поєднують два-три з них.",
+"svc.popular":"Найчастіше замовляють","svc.s1h":"Візуалізація інтер'єру","svc.s1p":"Реалістичні та атмосферні зображення інтер'єру на основі вашого концепту, плану чи референсів — кімната за кімнатою.",
+"svc.s1a":"Візуалізація ключових ракурсів кожної кімнати","svc.s1b":"Передача настрою, світла, фактур і матеріалів","svc.s1c":"Робота за вашими кресленнями, мудбордами",
+"svc.more":"Запитати про це →","svc.s2h":"Візуалізація комерційних просторів","svc.s2p":"Візуалізація концепцій для готелів, кав'ярень, барів і пансіонатів — допомагаю передати атмосферу й настрій закладу для презентації ідеї чи залучення інвесторів.",
+"svc.s3h":"Архітектурна та ландшафтна візуалізація","svc.s3p":"Візуалізація фасадів, будинків, котеджів і ландшафту в оточенні — виразні ракурси для презентації клієнтам, забудовникам та інвесторам.",
 "svc.s4p":"Зрозумілі кольорові плани, з яких легко прочитати планування: для оголошень, буклетів і презентацій.",
-"proc.label":"Як ми працюємо","proc.h":"Чотири кроки від першої розмови до фінальних креслень.","proc.sub":"Ви завжди знаєте, що отримаєте далі, і ніщо не стає остаточним, доки вам не сподобається.",
-"proc.p1h":"Бриф і заміри","proc.p1p":"Розмова про те, як ви живете або що мають відчувати ваші гості, а також плани чи заміри простору.",
-"proc.p2h":"Планування","proc.p2p":"План з меблями, зонами й проходами, щоб ми погодили, як простір працює, ще до того, як він виглядатиме.",
-"proc.p3h":"Концепція та візуалізації","proc.p3p":"Матеріали, колір і світло, намальовані як види кожної ключової кімнати. Два раунди правок включено.",
-"proc.p4h":"Фінальний комплект","proc.p4p":"Затверджені плани й візуалізації у високій роздільності, готові для будівельників, вашої команди чи оголошення.",
-"about.label":"Про мене","about.h":"Я скетч-дизайнерка. Від першого ескізу до фінального креслення вашого проєкту.","about.role":"Дизайнерка інтер'єрів","about.alt":"Портрет Олени",
-"about.p":"Я Олена. Малюю інтер'єри та будівлі вручну й у цифрі, у живописній манері, яка передає світло, фактуру й настрій, а не лише стіни. Працюю з Барселони з клієнтами по всій Європі.",
-"about.c1":"Ви завжди спілкуєтеся з тією, хто малює ваш простір","about.c2":"Спершу планування: кожна кімната має працювати, перш ніж гарно виглядати","about.c3":"Будинки, готелі, кав'ярні й пансіонати","about.c4":"Фіксована ціна проєкту, погоджена до початку роботи","about.c5":"Працюю англійською, українською та чеською",
+"proc.label":"Як ми працюємо","proc.h":"Чотири кроки від технічного завдання до готового скетчу.","proc.sub":"Ви завжди знаєте, на якому етапі робота, і погоджуєте ракурси до фінальної промальовки.",
+"proc.p1h":"Технічне завдання та бриф","proc.p1p":"Ви надсилаєте план розстановки меблів, висоти приміщення, вікон і дверей, фото або посилання на меблі та короткий опис атмосфери. Я все вивчаю та уточнюю деталі.",
+"proc.p2h":"3D-модель та вибір ракурсів","proc.p2p":"Створюю базову 3D-модель простору і надсилаю кілька варіантів огляду, щоб ви обрали найкращі ракурси для майбутніх скетчів.",
+"proc.p3h":"Промальовування скетчу в кольорі","proc.p3p":"Деталізую обрані кадри: додаю світло, тіні, фактури матеріалів, меблі та настрій простору.",
+"proc.p4h":"Фінальні правки та передача","proc.p4p":"Вносимо необхідні корективи, після чого ви отримуєте готові скетчі чи візуалізації у високій якості.",
+"about.label":"Про мене","about.h":"Я візуалізаторка та скетчерка. Перетворюю ваші ідеї на виразні скетчі та візуалізації.","about.role":"Візуалізаторка · Скетчерка","about.alt":"Портрет Олени",
+"about.p":"Я Олена. Малюю інтер'єри, будинки та ландшафти у цифрі — у живописній, живій манері, що передає світло, фактуру й настрій простору. Працюю з Пльзеня (Чехія) з клієнтами та дизайнерами по всій Європі. Маю сертифікати з інтер'єрного скетчингу та 3D-моделювання у SketchUp.",
+"about.c1":"Ви напряму спілкуєтеся з авторкою, яка малює ваш простір","about.c2":"Точна геометрія: будую 3D-основу у SketchUp перед фінальним скетчем","about.c3":"Інтер'єри, будинки, ландшафти та комерційні простори (готелі, кав'ярні)","about.c4":"Фіксована ціна та зрозумілі етапи","about.c5":"Працюю англійською, українською та чеською",
 "about.btn":"Розкажіть про свій простір",
-"cta.label":"Готові почати?","cta.h":"Намалюймо ваш простір ще до будівництва.","cta.sub":"Надішліть план, фото або просто ідею. Ви отримаєте безкоштовну 30-хвилинну розмову та чітку пропозицію протягом тижня.","cta.btn":"Записатися на безкоштовну розмову","cta.re":"Відповідаю протягом робочого дня · Фіксована ціна · Барселона",
+"cta.label":"Готові почати?","cta.h":"Намалюймо ваш простір ще до будівництва.","cta.sub":"Надішліть план, референси або технічне завдання. Я ознайомлюся з матеріалами, уточню деталі та підготую для вас розрахунок вартості й термінів.","cta.btn":"Записатися на безкоштовну розмову","cta.re":"Відповідаю протягом робочого дня · Фіксована ціна · Пльзень, Чехія",
 "contact.h":"Зв'язатися","contact.ready":"Маєте простір, який хочете змінити?","contact.area":"Я в Пльзені та працюю з власниками житла, архітекторами й готелями по всій Європі й за її межами.","contact.hours":"Пн–Пт, 9:00–18:00 CET","contact.loc":"Пльзень, Чехія",
 "form.name":"Ім'я та прізвище","form.email":"Ел. пошта","form.service":"Що вам потрібно?","form.notsure":"Ще не знаю","form.phone":"Телефон або WhatsApp (необов'язково)","form.slots":"Вільний час · за чеським часом","form.prev":"Раніші дати","form.next":"Пізніші дати","form.picked":"Ваш дзвінок","form.clear":"Очистити","form.date":"Зручний час для дзвінка (необов'язково)","form.msg":"Розкажіть про простір (необов'язково)","form.send":"Надіслати запит →",
 "foot.tag":"Дизайн інтер'єрів і архітектурна візуалізація. Намальовано з душею в Чехії.","foot.svc":"Послуги","foot.contact":"Контакти","foot.links":"Швидкі посилання","foot.home":"Головна","foot.copy":"© 2026 Олена. Усі права захищені. · Створено з любов'ю в Чехії"
 },
 cs:{
-"title":"ELENA INTERIORS",
-"a.skip":"Přejít na projekty","a.scroll":"Posuňte","cta.ghost":"Interiéry","about.name":"Elena","a.main":"Hlavní menu","a.glance":"Ve zkratce","a.menu":"Menu","a.menuClose":"Zavřít menu","a.mobile":"Mobilní menu","a.close":"Zavřít","a.prev":"Předchozí obrázek","a.next":"Další obrázek","a.open":"Otevřít:","a.intof":"Interiér {n} z {t}","alt.hero1":"Dřevěný penzion nad horským jezerem, malovaná vizualizace","alt.hero2":"Barevný půdorys bytu se dvěma ložnicemi","alt.hotel":"Terasovité balkony hotelu s výhledem na pláž a bazény","alt.h92":"Bar Hotelu 92 s tmavým dřevem, lahvemi a obloukovým oknem","alt.lake":"Letecký pohled na penzionovou vesnici u horského jezera","alt.house":"Moderní dvoupodlažní dům mezi mlžnými borovicemi","alt.plans":"Barevný půdorys domu s garáží a otevřeným obytným prostorem","alt.feat":"Obývací pokoj s krémovou pohovkou, mramorovou stěnou a tmavě modrými policemi",
+"title":"ELENA VISUALIZATION",
+"a.palette":"Přepnout barevnou paletu","a.skip":"Přejít na projekty","a.scroll":"Posuňte","cta.ghost":"Skici","about.name":"Elena","a.main":"Hlavní menu","a.glance":"Ve zkratce","a.menu":"Menu","a.menuClose":"Zavřít menu","a.mobile":"Mobilní menu","a.close":"Zavřít","a.prev":"Předchozí obrázek","a.next":"Další obrázek","a.open":"Otevřít:","a.intof":"Interiér {n} z {t}","alt.hero1":"Dřevěný penzion nad horským jezerem, malovaná vizualizace","alt.hero2":"Barevný půdorys bytu se dvěma ložnicemi","alt.hotel":"Terasovité balkony hotelu s výhledem na pláž a bazény","alt.h92":"Bar Hotelu 92 s tmavým dřevem, lahvemi a obloukovým oknem","alt.lake":"Letecký pohled na penzionovou vesnici u horského jezera","alt.house":"Moderní dvoupodlažní dům mezi mlžnými borovicemi","alt.plans":"Barevný půdorys domu s garáží a otevřeným obytným prostorem","alt.feat":"Obývací pokoj s krémovou pohovkou, mramorovou stěnou a tmavě modrými policemi",
 "nav.work":"Projekty","nav.services":"Služby","nav.process":"Postup","nav.about":"O mně","nav.cta":"Probrat projekt","nav.top":"Nahoru","mm.lang":"Jazyk",
-"hero.label":"Návrhy interiérů a vizualizace · Česká republika · Plzeň",
+"hero.label":"Vizualizace a skicování · Interiéry · Exteriéry · Krajina",
 "hero.h":"Prostory s <em>duší</em>, nakreslené dřív, než se postaví.",
-"hero.sub":"Jsem Elena, designérka interiérů a architektonická vizualizérka. Navrhuji domy, hotely a kavárny a kreslím je tak, abyste jimi mohli projít ještě před první postavenou zdí.",
-"hero.btn1":"Prohlédnout projekty","hero.btn2":"Probrat váš prostor","hero.badge":"Volné termíny na rok 2027","hero.tagk":"Vybraný projekt",
-"fact.1":"Vybraných projektů","fact.2":"Výkresů a vizualizací v portfoliu","fact.3":"Pracovní jazyky","fact.4":"Designérka od první skici po finální výkres",
-"work.label":"Vybrané práce","work.h":"Hotely, domy a každá místnost mezi nimi.","work.sub":"Otevřete kterýkoli projekt a uvidíte celou sadu výkresů, od situace po poslední detail.","work.open":"Otevřít projekt",
-"pj.hotel.t":"Přímořský resortní hotel","pj.hotel.c":"Pohostinství · Architektura a interiéry","pj.hotel.d":"Terasovitý plážový hotel: celkový plán, zahrady s bazény, lobby lounge a apartmá s dvojnásobnou výškou.",
+"hero.sub":"Jsem Elena, vizualizérka a skicářka. Podle vašich představ vytvářím živé skici a vizualizace domů, interiérů, architektury a krajiny, abyste prostor viděli ještě před začátkem prací.",
+"hero.btn1":"Prohlédnout práce","hero.btn2":"Probrat projekt","hero.badge":"Volné termíny na rok 2027","hero.tagk":"Vybraný projekt",
+"fact.1":"Vybraných projektů","fact.2":"Skic a vizualizací v portfoliu","fact.3":"Pracovní jazyky","fact.4":"Vizualizace a skici od nápadu po hotový obraz",
+"work.label":"Vybrané práce","work.h":"Hotely, domy a každá místnost mezi nimi.","work.sub":"Otevřete kterýkoli projekt a prohlédněte si sérii skic a vizualizací, od celkového pohledu po atmosféru v detailech.","work.open":"Prohlédnout vizualizace",
+"pj.hotel.t":"Přímořský resortní hotel","pj.hotel.c":"Pohostinství · Vizualizace a skici","pj.hotel.d":"Série vizualizací terasovitého plážového hotelu: celkový pohled na areál, zahrady s bazény, lobby lounge a apartmá s dvojnásobnou výškou.",
 "pj.h92.t":"Hotel 92","pj.h92.c":"Pohostinství · Interiéry","pj.h92.d":"Butikový hotel v cihlovém městském domě s barem, pekárnou s kavárnou a knihovnou s lounge.",
 "pj.lake.t":"Penzion u horského jezera","pj.lake.c":"Pohostinství · Architektura","pj.lake.d":"Penzion na břehu horského jezera: situace, dřevěné chaty a prosklené společenské prostory.",
 "pj.wood.t":"Dům v lese","pj.wood.c":"Bydlení · Architektura a interiéry","pj.wood.d":"Rodinný dům na zalesněném svahu: v řezu, z terasy a místnost po místnosti.",
 "pj.plans.t":"Barevné půdorysy","pj.plans.c":"Půdorysy · Byty a domy","pj.plans.d":"Byty a domy shora, se zařízením a texturami, aby byla každá místnost čitelná na první pohled.",
 "pj.int.t":"Kolekce interiérů","pj.int.c":"Bydlení a pohostinství · 21 pohledů","pj.int.d":"Obývací pokoje, ložnice, dětské pokoje, kuchyně a několik restaurací. Najeďte na balíček nebo na něj klepněte, rozloží se do vějíře, a klepnutím na pohled ho zvětšíte.",
-"svc.label":"Co dělám","svc.h":"Od prvního půdorysu po finální vizualizaci.","svc.sub":"Čtyři způsoby, jak pomáhám majitelům, architektům a hoteliérům vidět prostor dřív, než vznikne. Většina projektů kombinuje dva nebo tři.",
-"svc.popular":"Nejžádanější","svc.s1h":"Návrh interiéru","svc.s1p":"Kompletní koncept pro váš dům nebo byt: dispozice, materiály, osvětlení a nábytek, místnost po místnosti.",
-"svc.s1a":"Půdorys se zařízením a zónováním","svc.s1b":"Malované pohledy do každé klíčové místnosti","svc.s1c":"Výběr materiálů, barev a osvětlení","svc.s1d":"Dvě kola úprav v ceně",
-"svc.more":"Zeptat se →","svc.s2h":"Interiéry pro pohostinství","svc.s2p":"Hotely, kavárny, bary a penziony s jasnou atmosférou, příjemné pro hosty a praktické pro personál.",
-"svc.s3h":"Architektonická vizualizace","svc.s3p":"Exteriéry, situace a řezy, které ukazují stavbu v krajině, pro klienty, investory a prezentace.",
+"svc.label":"Co dělám","svc.h":"Od prvního nápadu po výraznou vizualizaci.","svc.sub":"Čtyři způsoby, jak pomáhám designérům, architektům a majitelům vidět budoucí prostor ještě před realizací. Většina projektů kombinuje dva nebo tři.",
+"svc.popular":"Nejžádanější","svc.s1h":"Vizualizace interiéru","svc.s1p":"Realistické a atmosférické obrazy interiéru podle vašeho konceptu, půdorysu nebo referencí, místnost po místnosti.",
+"svc.s1a":"Vizualizace klíčových pohledů každé místnosti","svc.s1b":"Zachycení nálady, světla, textur a materiálů","svc.s1c":"Práce podle vašich výkresů a moodboardů",
+"svc.more":"Zeptat se →","svc.s2h":"Vizualizace komerčních prostor","svc.s2p":"Vizualizace konceptů pro hotely, kavárny, bary a penziony, které zachytí atmosféru a náladu podniku pro prezentaci nápadu nebo získání investorů.",
+"svc.s3h":"Architektonická a krajinářská vizualizace","svc.s3p":"Vizualizace fasád, domů, chat a krajiny v okolí: výrazné pohledy pro prezentaci klientům, developerům a investorům.",
 "svc.s4p":"Přehledné barevné půdorysy, ze kterých je dispozice hned jasná: pro inzeráty, brožury i prezentace.",
-"proc.label":"Jak spolupracujeme","proc.h":"Čtyři kroky od prvního hovoru k finálním výkresům.","proc.sub":"Vždy víte, co dostanete dál, a nic není hotové, dokud nejste spokojeni.",
-"proc.p1h":"Zadání a zaměření","proc.p1p":"Hovor o tom, jak žijete nebo jak se mají cítit vaši hosté, a k tomu plány nebo zaměření prostoru.",
-"proc.p2h":"Dispozice","proc.p2p":"Půdorys se zařízením, zónami a pohybem, abychom se shodli, jak prostor funguje, dřív než jak vypadá.",
-"proc.p3h":"Koncept a pohledy","proc.p3p":"Materiály, barvy a světlo nakreslené jako pohledy do každé klíčové místnosti. Dvě kola úprav jsou v ceně.",
-"proc.p4h":"Finální sada","proc.p4p":"Schválené půdorysy a pohledy ve vysokém rozlišení, připravené pro stavbaře, váš tým nebo inzerát.",
-"about.label":"O mně","about.h":"Jsem sketch designérka. Od první skici po finální výkres vašeho projektu.","about.role":"Designérka interiérů","about.alt":"Portrét Eleny",
-"about.p":"Jsem Elena. Kreslím interiéry a budovy ručně i digitálně, malířským stylem, který ukazuje světlo, texturu a náladu, ne jen stěny. Pracuji z Barcelony s klienty po celé Evropě.",
-"about.c1":"Vždy mluvíte s tím, kdo váš prostor kreslí","about.c2":"Nejdřív dispozice: každá místnost musí fungovat, než začne dobře vypadat","about.c3":"Domy, hotely, kavárny a penziony","about.c4":"Pevná cena projektu dohodnutá předem","about.c5":"Pracuji anglicky, ukrajinsky a česky",
+"proc.label":"Jak spolupracujeme","proc.h":"Čtyři kroky od zadání k hotové skice.","proc.sub":"Vždy víte, v jaké fázi práce je, a pohledy schvalujete ještě před finálním dokreslením.",
+"proc.p1h":"Technické zadání a brief","proc.p1p":"Pošlete mi půdorys s rozmístěním nábytku, výšky místností, okna a dveře, fotky nebo odkazy na nábytek a krátký popis atmosféry. Vše prostuduji a upřesním detaily.",
+"proc.p2h":"3D model a výběr pohledů","proc.p2p":"Vytvořím základní 3D model prostoru a pošlu několik variant pohledů, abyste vybrali nejlepší úhly pro budoucí skici.",
+"proc.p3h":"Barevné dokreslení skici","proc.p3p":"Vybrané záběry propracuji do detailu: přidám světlo, stíny, textury materiálů, nábytek a náladu prostoru.",
+"proc.p4h":"Finální úpravy a předání","proc.p4p":"Provedeme potřebné úpravy a poté obdržíte hotové skici nebo vizualizace ve vysoké kvalitě.",
+"about.label":"O mně","about.h":"Jsem vizualizérka a skicářka. Vaše nápady proměňuji ve výrazné skici a vizualizace.","about.role":"Vizualizérka · Skicářka","about.alt":"Portrét Eleny",
+"about.p":"Jsem Elena. Kreslím interiéry, domy a krajinu digitálně, živým malířským stylem, který zachytí světlo, texturu a náladu prostoru. Pracuji z Plzně s klienty a designéry po celé Evropě. Mám certifikáty z interiérového skicování a 3D modelování ve SketchUpu.",
+"about.c1":"Komunikujete přímo s autorkou, která váš prostor kreslí","about.c2":"Přesná geometrie: před finální skicou stavím 3D základ ve SketchUpu","about.c3":"Interiéry, domy, krajina a komerční prostory (hotely, kavárny)","about.c4":"Pevná cena a jasné fáze","about.c5":"Pracuji anglicky, ukrajinsky a česky",
 "about.btn":"Povězte mi o svém prostoru",
-"cta.label":"Připraveni začít?","cta.h":"Nakresleme váš prostor dřív, než se postaví.","cta.sub":"Pošlete mi půdorys, fotku nebo jen nápad. Získáte bezplatný 30minutový hovor a jasnou nabídku do týdne.","cta.btn":"Domluvit úvodní hovor zdarma","cta.re":"Odpovídám do jednoho pracovního dne · Pevná cena · Barcelona",
+"cta.label":"Připraveni začít?","cta.h":"Nakresleme váš prostor dřív, než se postaví.","cta.sub":"Pošlete mi půdorys, reference nebo zadání. Prostuduji podklady, upřesním detaily a připravím pro vás odhad ceny a termínů.","cta.btn":"Domluvit úvodní hovor zdarma","cta.re":"Odpovídám do jednoho pracovního dne · Pevná cena · Plzeň, Česká republika",
 "contact.h":"Kontakt","contact.ready":"Máte na mysli nějaký prostor?","contact.area":"Sídlím v Plzni a pracuji s majiteli domů, architekty a hotely po celé Evropě i mimo ni.","contact.hours":"Po–Pá, 9:00–18:00 SEČ","contact.loc":"Plzeň, Česká republika",
 "form.name":"Celé jméno","form.email":"E-mail","form.service":"Co potřebujete?","form.notsure":"Zatím nevím","form.phone":"Telefon nebo WhatsApp (nepovinné)","form.slots":"Volné časy · český čas","form.prev":"Dřívější termíny","form.next":"Pozdější termíny","form.picked":"Váš hovor","form.clear":"Zrušit výběr","form.date":"Preferovaný čas hovoru (nepovinné)","form.msg":"Povězte mi o prostoru (nepovinné)","form.send":"Odeslat poptávku →",
 "foot.tag":"Návrhy interiérů a architektonické vizualizace. Kresleno s duší v České republice.","foot.svc":"Služby","foot.contact":"Kontakt","foot.links":"Rychlé odkazy","foot.home":"Domů","foot.copy":"© 2026 Elena. Všechna práva vyhrazena. · Vytvořeno s láskou v České republice"
 }};
 const MARQUEE={
-  en:['Interior design','Architectural visualization','Rendered floor plans','Hotels & guesthouses','Cafés & bars','Homes & apartments','Booking 2027 projects','English · Українська · Čeština'],
-  uk:['Дизайн інтер\'єрів','Архітектурна візуалізація','Кольорові плани','Готелі й пансіонати','Кав\'ярні й бари','Будинки й квартири','Приймаю проєкти на 2027','English · Українська · Čeština'],
-  cs:['Návrhy interiérů','Architektonická vizualizace','Barevné půdorysy','Hotely a penziony','Kavárny a bary','Domy a byty','Volné termíny na rok 2027','English · Українська · Čeština']
+  en:['Visualization','Sketching','Rendered floor plans','Hotels & guesthouses','Cafés & bars','Homes & apartments','Booking 2027 projects','English · Українська · Čeština'],
+  uk:['Візуалізація','Скетчінг','Кольорові плани','Готелі й пансіонати','Кав\'ярні й бари','Будинки й квартири','Приймаю проєкти на 2027','English · Українська · Čeština'],
+  cs:['Vizualizace','Skicování','Barevné půdorysy','Hotely a penziony','Kavárny a bary','Domy a byty','Volné termíny na rok 2027','English · Українська · Čeština']
 };
 
 const texts=[...document.querySelectorAll('[data-i18n]')], alts=[...document.querySelectorAll('[data-i18n-alt]')];
@@ -987,6 +1050,7 @@ function render(){
   const bg=document.querySelector('.burger');
   if(bg) bg.setAttribute('aria-label',tr(document.body.classList.contains('menu-open')?'a.menuClose':'a.menu'));
   document.title=tr('title');
+  document.querySelectorAll('.pal-toggle').forEach(b=>b.title=tr('a.palette'));
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   buildMarquee();
   placePills();
@@ -1076,8 +1140,32 @@ let tx=null;
 lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) show(cur.i+(dx<0?1:-1)); tx=null; });
 
+/* ---------- colour palette toggle ---------- */
+(function(){
+  const root=document.documentElement;
+  const sync=()=>{const on=root.getAttribute('data-palette')==='b';document.querySelectorAll('.pal-toggle').forEach(b=>b.setAttribute('aria-pressed',String(on)))};
+  let t=null;
+  document.querySelectorAll('.pal-toggle').forEach(b=>b.addEventListener('click',()=>{
+    const next=root.getAttribute('data-palette')==='b'?null:'b';
+    root.classList.add('pal-anim'); clearTimeout(t); t=setTimeout(()=>root.classList.remove('pal-anim'),600);
+    if(next) root.setAttribute('data-palette',next); else root.removeAttribute('data-palette');
+    try{ if(next) localStorage.setItem('elena-palette',next); else localStorage.removeItem('elena-palette'); }catch(e){}
+    sync();
+  }));
+  sync();
+})();
+
 buildMarquee();
-try{const s=localStorage.getItem('elena-lang'); if(s&&s!=='en'&&I18N[s]){lang=s;render();}}catch(e){}
+(function(){
+  let s=null;
+  try{s=localStorage.getItem('elena-lang')}catch(e){}
+  if(!s||!I18N[s]){
+    const prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']).map(x=>String(x).toLowerCase().slice(0,2));
+    s='en';
+    for(const p of prefs){ if(p==='uk'||p==='ru'){s='uk';break} if(p==='cs'||p==='sk'){s='cs';break} if(p==='en'){break} }
+  }
+  if(s!=='en'){lang=s;render();}
+})();
 
 /* ---------- Lenis ---------- */
 let lenis=null;
