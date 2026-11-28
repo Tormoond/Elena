@@ -511,7 +511,7 @@ html[data-palette=b] .pal-toggle img{transform:rotate(360deg)}
 html[data-palette=b] .pal-toggle:hover img{transform:rotate(348deg) scale(1.06)}
 html.pal-anim,html.pal-anim *,html.pal-anim *::before,html.pal-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
 html.pal-anim .pal-toggle img{transition:transform .6s var(--ease)!important}
-.pal-toggle.pal-row{width:max-content;max-width:100%;height:auto;min-height:52px;padding:5px 20px 5px 5px;gap:12px;align-items:center;border-radius:100px;color:inherit;font:500 15px var(--sans);letter-spacing:.02em}
+.pal-toggle.pal-row{width:52px;height:52px;padding:5px;align-items:center;justify-content:center}
 .pal-toggle.pal-row img{width:40px;height:40px;flex:none}
 /* wave reveal from the palette button (View Transitions) */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -654,7 +654,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
       <button type="button" data-lang="cs" aria-pressed="false">Čeština</button>
       <button type="button" data-lang="uk" aria-pressed="false">Українська</button>
     </div>
-    <button type="button" class="pal-toggle pal-row" aria-pressed="false"><img src="favicon.ico" alt="" width="40" height="40" decoding="async"><span data-i18n="mm.palette">Change site colours</span></button>
+    <button type="button" class="pal-toggle pal-row" aria-pressed="false" data-i18n-aria="a.palette" aria-label="Switch colour palette"><img src="favicon.ico" alt="" width="40" height="40" decoding="async"></button>
     <a href="#contact" class="btn btn-fill"><span data-i18n="nav.cta">Discuss a project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     <a class="mm-mail" href="mailto:elena.rawsketch@proton.me"><i class="fa-solid fa-envelope" aria-hidden="true"></i>elena.rawsketch@proton.me</a>
   </div>
