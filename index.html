@@ -513,6 +513,9 @@ html.pal-anim,html.pal-anim *,html.pal-anim *::before,html.pal-anim *::after{tra
 html.pal-anim .pal-toggle img{transition:transform .6s var(--ease)!important}
 .pal-toggle.pal-row{width:52px;height:52px;padding:5px;align-items:center;justify-content:center}
 .pal-toggle.pal-row img{width:40px;height:40px;flex:none}
+.mm-langrow{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.mm-langrow .pal-row{align-self:center}
+@media(min-width:600px){.mm-langrow{flex-direction:row;align-items:center;justify-content:space-between}.mm-langrow .pal-row{align-self:auto}}
 /* wave reveal from the palette button (View Transitions) */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
@@ -649,12 +652,14 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
   </nav>
   <div class="mm-foot">
     <span class="mm-label" data-i18n="mm.lang">Language</span>
+    <div class="mm-langrow">
     <div class="lang lang-lg" role="group" data-i18n-aria="mm.lang" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">English</button>
       <button type="button" data-lang="cs" aria-pressed="false">Čeština</button>
       <button type="button" data-lang="uk" aria-pressed="false">Українська</button>
     </div>
     <button type="button" class="pal-toggle pal-row" aria-pressed="false" data-i18n-aria="a.palette" aria-label="Switch colour palette"><img src="favicon.ico" alt="" width="40" height="40" decoding="async"></button>
+    </div>
     <a href="#contact" class="btn btn-fill"><span data-i18n="nav.cta">Discuss a project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     <a class="mm-mail" href="mailto:elena.rawsketch@proton.me"><i class="fa-solid fa-envelope" aria-hidden="true"></i>elena.rawsketch@proton.me</a>
   </div>
