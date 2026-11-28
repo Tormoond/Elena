@@ -1,9 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('elena-palette')==='b')document.documentElement.setAttribute('data-palette','b')}catch(e){}</script>
 <title>ELENA VISUALIZATION</title>
 <meta name="description" content="Elena designs and draws interiors and buildings: homes, hotels, cafés and guesthouses. Interior design, architectural visualization and rendered floor plans. Plzeň, Czech Republic, working worldwide.">
 <meta property="og:type" content="website">
@@ -434,7 +433,7 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
 @media(max-width:768px){
   body{font-size:17px}
   .wrap{width:calc(100% - 32px)}
-  .nav-right>.btn,.nav-right>.lang{display:none}
+  .nav-right>.btn,.nav-right>.lang,.nav-right>.pal-toggle{display:none}
   .hero-inner{grid-template-columns:1fr;padding:112px 0 72px;gap:var(--s5)}
   .hero-sub{font-size:18px}
   .hero-ctas{flex-direction:column;align-items:stretch}
@@ -487,12 +486,21 @@ html.lang-fading [data-i18n]{opacity:0;filter:blur(6px)}
 }
 
 /* PALETTE TOGGLE (header button) */
-.pal-toggle{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;padding:5px;cursor:pointer;display:inline-flex;transition:border-color .3s,transform .3s var(--ease)}
+.pal-toggle{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;padding:2px;cursor:pointer;display:inline-flex;transition:border-color .3s,transform .3s var(--ease)}
 .pal-toggle:hover{border-color:var(--accent)}
 .pal-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pal-toggle span{display:block;width:100%;height:100%;border-radius:50%;background:conic-gradient(#B8CEDC 0 25%,#4F6E42 0 50%,#F0EDE3 0 75%,#3E2926 0);transition:transform .6s var(--ease)}
-html[data-palette=b] .pal-toggle span{background:conic-gradient(#1C1714 0 25%,#C8693D 0 50%,#F7F1E8 0 75%,#E9A27C 0);transform:rotate(180deg)}
+.pal-toggle img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;transition:transform .6s var(--ease)}
+.pal-toggle:hover img{transform:rotate(-12deg) scale(1.06)}
+html[data-palette=b] .pal-toggle img{transform:rotate(360deg)}
+html[data-palette=b] .pal-toggle:hover img{transform:rotate(348deg) scale(1.06)}
 html.pal-anim,html.pal-anim *,html.pal-anim *::before,html.pal-anim *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
+html.pal-anim .pal-toggle img{transition:transform .6s var(--ease)!important}
+.pal-toggle.pal-row{width:max-content;max-width:100%;height:auto;min-height:52px;padding:5px 20px 5px 5px;gap:12px;align-items:center;border-radius:100px;color:inherit;font:500 15px var(--sans);letter-spacing:.02em}
+.pal-toggle.pal-row img{width:40px;height:40px;flex:none}
+/* wave reveal from the palette button (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
 
 /* PALETTE B: Powder Blue · Milk Foam · Espresso · Moss Green */
 html[data-palette=b]{
@@ -507,6 +515,8 @@ html[data-palette=b] #nav.scrolled{background:rgba(184,206,220,.93);box-shadow:0
 html[data-palette=b] .pal-toggle,html[data-palette=b] .lang{border-color:rgba(62,41,38,.28)}
 html[data-palette=b] .lang button[aria-pressed=true]{color:#fff}
 html[data-palette=b] .burger span{background:#3E2926}
+html[data-palette=b] .brand small{opacity:.82}
+html[data-palette=b] .lang button:not([aria-pressed=true]){opacity:.88}
 html[data-palette=b] .to-top{border-color:rgba(62,41,38,.25);background:rgba(62,41,38,.04);color:#3E2926}
 html[data-palette=b] .to-top:hover{color:#fff}
 html[data-palette=b] #mobile-menu{background:radial-gradient(ellipse 80% 50% at 100% 0%,rgba(255,255,255,.4),transparent 70%),#B8CEDC;color:#3E2926}
@@ -519,7 +529,7 @@ html[data-palette=b] .hero-sub{color:rgba(62,41,38,.86)}
 html[data-palette=b] .hero-tag{color:#fff}
 html[data-palette=b] .hero-tag small{color:rgba(255,255,255,.65)}
 html[data-palette=b] .hero-shade{background:#2C3A42}
-html[data-palette=b] .scroll-cue{color:rgba(62,41,38,.6)}
+html[data-palette=b] .scroll-cue{color:rgba(62,41,38,.8)}
 html[data-palette=b] .scroll-cue::after{background:linear-gradient(rgba(62,41,38,.5),transparent)}
 html[data-palette=b] .on-dark .sub{color:rgba(62,41,38,.78)}
 html[data-palette=b] .btn-line{border-color:rgba(62,41,38,.55);color:#3E2926}
@@ -543,7 +553,7 @@ html[data-palette=b] .f-brand p{color:rgba(62,41,38,.72)}
 html[data-palette=b] .social a{color:rgba(62,41,38,.8)}
 html[data-palette=b] footer ul{color:rgba(62,41,38,.82)}
 html[data-palette=b] footer ul a:hover{color:#3E2926}
-html[data-palette=b] .f-bottom{border-top-color:rgba(62,41,38,.12);color:rgba(62,41,38,.62)}
+html[data-palette=b] .f-bottom{border-top-color:rgba(62,41,38,.12);color:rgba(62,41,38,.8)}
 html[data-palette=b] .foot-top{border-color:rgba(62,41,38,.22);background:rgba(62,41,38,.04);color:#3E2926}
 html[data-palette=b] .foot-top i{color:#fff}
 html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color:#fff}
@@ -569,7 +579,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
       <li><a href="#about" data-i18n="nav.about">About</a></li>
     </ul>
     <div class="nav-right">
-      <button type="button" class="pal-toggle" aria-pressed="false" data-i18n-aria="a.palette" aria-label="Switch colour palette" title="Switch colour palette"><span aria-hidden="true"></span></button>
+      <button type="button" class="pal-toggle" aria-pressed="false" data-i18n-aria="a.palette" aria-label="Switch colour palette" title="Switch colour palette"><img src="favicon.ico" alt="" width="32" height="32" decoding="async"></button>
       <div class="lang" role="group" data-i18n-aria="mm.lang" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="cs" aria-pressed="false">CZ</button>
@@ -595,6 +605,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
       <button type="button" data-lang="cs" aria-pressed="false">Čeština</button>
       <button type="button" data-lang="uk" aria-pressed="false">Українська</button>
     </div>
+    <button type="button" class="pal-toggle pal-row" aria-pressed="false"><img src="favicon.ico" alt="" width="40" height="40" decoding="async"><span data-i18n="mm.palette">Change site colours</span></button>
     <a href="#contact" class="btn btn-fill"><span data-i18n="nav.cta">Discuss a project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     <a class="mm-mail" href="mailto:lenasorochenk@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>lenasorochenk@gmail.com</a>
   </div>
@@ -949,7 +960,7 @@ const I18N={
 uk:{
 "title":"ELENA VISUALIZATION",
 "a.palette":"Змінити кольорову палітру","a.skip":"Перейти до проєктів","a.scroll":"Гортайте","cta.ghost":"Скетчі","about.name":"Олена","a.main":"Головне меню","a.glance":"Коротко","a.menu":"Меню","a.menuClose":"Закрити меню","a.mobile":"Мобільне меню","a.close":"Закрити","a.prev":"Попереднє фото","a.next":"Наступне фото","a.open":"Відкрити:","a.intof":"Інтер'єр {n} з {t}","alt.hero1":"Дерев'яний пансіонат над гірським озером, мальована візуалізація","alt.hero2":"Кольоровий план квартири з двома спальнями","alt.hotel":"Терасні балкони готелю з видом на пляж і басейни","alt.h92":"Бар Hotel 92 з темним деревом, пляшками й арковим вікном","alt.lake":"Вигляд згори на пансіонат-селище біля гірського озера","alt.house":"Сучасний двоповерховий будинок серед туманних сосен","alt.plans":"Кольоровий план будинку з гаражем і відкритою вітальнею","alt.feat":"Вітальня з кремовим диваном, мармуровою стіною й темно-синіми полицями",
-"nav.work":"Проєкти","nav.services":"Послуги","nav.process":"Процес","nav.about":"Про мене","nav.cta":"Обговорити проєкт","nav.top":"Нагору","mm.lang":"Мова",
+"nav.work":"Проєкти","nav.services":"Послуги","nav.process":"Процес","nav.about":"Про мене","nav.cta":"Обговорити проєкт","nav.top":"Нагору","mm.lang":"Мова","mm.palette":"Змінити колір сайту",
 "hero.label":"Візуалізація та скетчінг · Інтер'єри · Екстер'єри · Ландшафт",
 "hero.h":"Простори з <em>душею</em>, намальовані ще до будівництва.",
 "hero.sub":"Я Олена — візуалізаторка та скетчерка. Створюю живі скетчі й візуалізації будинків, інтер'єрів, архітектури та ландшафтів за вашими ідеями, щоб ви побачили простір ще до початку робіт.",
@@ -985,7 +996,7 @@ uk:{
 cs:{
 "title":"ELENA VISUALIZATION",
 "a.palette":"Přepnout barevnou paletu","a.skip":"Přejít na projekty","a.scroll":"Posuňte","cta.ghost":"Skici","about.name":"Elena","a.main":"Hlavní menu","a.glance":"Ve zkratce","a.menu":"Menu","a.menuClose":"Zavřít menu","a.mobile":"Mobilní menu","a.close":"Zavřít","a.prev":"Předchozí obrázek","a.next":"Další obrázek","a.open":"Otevřít:","a.intof":"Interiér {n} z {t}","alt.hero1":"Dřevěný penzion nad horským jezerem, malovaná vizualizace","alt.hero2":"Barevný půdorys bytu se dvěma ložnicemi","alt.hotel":"Terasovité balkony hotelu s výhledem na pláž a bazény","alt.h92":"Bar Hotelu 92 s tmavým dřevem, lahvemi a obloukovým oknem","alt.lake":"Letecký pohled na penzionovou vesnici u horského jezera","alt.house":"Moderní dvoupodlažní dům mezi mlžnými borovicemi","alt.plans":"Barevný půdorys domu s garáží a otevřeným obytným prostorem","alt.feat":"Obývací pokoj s krémovou pohovkou, mramorovou stěnou a tmavě modrými policemi",
-"nav.work":"Projekty","nav.services":"Služby","nav.process":"Postup","nav.about":"O mně","nav.cta":"Probrat projekt","nav.top":"Nahoru","mm.lang":"Jazyk",
+"nav.work":"Projekty","nav.services":"Služby","nav.process":"Postup","nav.about":"O mně","nav.cta":"Probrat projekt","nav.top":"Nahoru","mm.lang":"Jazyk","mm.palette":"Změnit barvy webu",
 "hero.label":"Vizualizace a skicování · Interiéry · Exteriéry · Krajina",
 "hero.h":"Prostory s <em>duší</em>, nakreslené dřív, než se postaví.",
 "hero.sub":"Jsem Elena, vizualizérka a skicářka. Podle vašich představ vytvářím živé skici a vizualizace domů, interiérů, architektury a krajiny, abyste prostor viděli ještě před začátkem prací.",
@@ -1144,13 +1155,43 @@ lb.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouc
 (function(){
   const root=document.documentElement;
   const sync=()=>{const on=root.getAttribute('data-palette')==='b';document.querySelectorAll('.pal-toggle').forEach(b=>b.setAttribute('aria-pressed',String(on)))};
-  let t=null;
-  document.querySelectorAll('.pal-toggle').forEach(b=>b.addEventListener('click',()=>{
-    const next=root.getAttribute('data-palette')==='b'?null:'b';
-    root.classList.add('pal-anim'); clearTimeout(t); t=setTimeout(()=>root.classList.remove('pal-anim'),600);
+  let t=null, busy=false;
+  const DUR=1100, EASE='cubic-bezier(.6,0,.3,1)';
+  const apply=next=>{
     if(next) root.setAttribute('data-palette',next); else root.removeAttribute('data-palette');
-    try{ if(next) localStorage.setItem('elena-palette',next); else localStorage.removeItem('elena-palette'); }catch(e){}
     sync();
+  };
+  /* one wave of the new palette, spreading out from the element `from` */
+  const wave=(from,next)=>{
+    const rc=from.getBoundingClientRect(), x=rc.left+rc.width/2, y=rc.top+rc.height/2;
+    const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
+    if(document.startViewTransition){
+      const vt=document.startViewTransition(()=>apply(next));
+      vt.ready.then(()=>{
+        root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:DUR,easing:EASE,pseudoElement:'::view-transition-new(root)'});
+      }).catch(()=>{});
+    }else{
+      root.classList.add('pal-anim'); clearTimeout(t); t=setTimeout(()=>root.classList.remove('pal-anim'),600);
+      apply(next);
+    }
+  };
+  document.querySelectorAll('.pal-toggle').forEach(b=>b.addEventListener('click',()=>{
+    if(busy) return;
+    const next=root.getAttribute('data-palette')==='b'?null:'b';
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const inMenu=!!b.closest('#mobile-menu');
+    if(reduce){ if(inMenu) setMenu(false); apply(next); return }
+    busy=true;
+    if(inMenu){
+      /* mobile: close the burger first, then the wave starts from the logo */
+      setMenu(false);
+      const logo=document.querySelector('#nav .brand .dot')||document.querySelector('#nav .brand');
+      setTimeout(()=>wave(logo,next),400);
+      setTimeout(()=>busy=false,400+DUR+300);
+    }else{
+      wave(b,next);
+      setTimeout(()=>busy=false,DUR+300);
+    }
   }));
   sync();
 })();
