@@ -505,6 +505,10 @@ html.pal-anim .pal-toggle img{transition:transform .6s var(--ease)!important}
 /* dark palette: Selected work on Aloe */
 html:not([data-palette=b]) #work{background:#DADED8;--muted:#5C4F48;--accent-deep:#6B5735;--label:#6B5735}
 html:not([data-palette=b]) #facts .wave{color:#DADED8!important}
+/* dark palette: "View my work" true-gold shimmer, 8s loop */
+html:not([data-palette=b]) .hero-ctas .btn-fill{background:linear-gradient(110deg,#A68B5B 0%,#C9A54A 18%,#D4AF37 30%,#F3E2A0 42%,#D4AF37 54%,#B8953F 72%,#A68B5B 100%) 0 0/200% 100% repeat-x;animation:goldFlow 8s linear infinite;color:#1C1714}
+@keyframes goldFlow{from{background-position:0 0}to{background-position:-200% 0}}
+html:not([data-palette=b]) .hero-ctas .btn-fill:hover{color:#fff}
 
 /* PALETTE B: Powder Blue · Milk Foam · Espresso · Moss Green */
 html[data-palette=b]{
@@ -817,7 +821,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
     <h2 class="h-sec" data-i18n="contact.h">Get in touch</h2>
     <div class="contact-grid">
       <div class="c-info">
-        <h3 data-i18n="contact.ready">Have a space in mind?</h3>
+        <h3 data-i18n="contact.ready">Have a space you want to visualize?</h3>
         <p data-i18n="contact.area">Based in Plzeň, working with homeowners, architects and hotels across Europe and beyond.</p>
         <a class="c-line big" href="mailto:lenasorochenk@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>lenasorochenk@gmail.com</a>
         <a class="c-line" href="https://wa.me/420728256152" target="_blank" rel="noopener" aria-label="WhatsApp +420 728 256 152"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>+420 728 256 152</a>
@@ -993,7 +997,7 @@ uk:{
 "about.c1":"Ви напряму спілкуєтеся з авторкою, яка малює ваш простір","about.c2":"Точна геометрія: будую 3D-основу у SketchUp перед фінальним скетчем","about.c3":"Інтер'єри, будинки, ландшафти та комерційні простори (готелі, кав'ярні)","about.c4":"Фіксована ціна та зрозумілі етапи","about.c5":"Працюю англійською, українською та чеською",
 "about.btn":"Розкажіть про свій простір",
 "cta.label":"Готові почати?","cta.h":"Намалюймо ваш простір ще до будівництва.","cta.sub":"Надішліть план, референси або технічне завдання. Я ознайомлюся з матеріалами, уточню деталі та підготую для вас розрахунок вартості й термінів.","cta.btn":"Записатися на безкоштовну розмову","cta.re":"Відповідаю протягом робочого дня · Фіксована ціна · Пльзень, Чехія",
-"contact.h":"Зв'язатися","contact.ready":"Маєте простір, який хочете змінити?","contact.area":"Я в Пльзені та працюю з власниками житла, архітекторами й готелями по всій Європі й за її межами.","contact.hours":"Пн–Пт, 9:00–18:00 CET","contact.loc":"Пльзень, Чехія",
+"contact.h":"Зв'язатися","contact.ready":"Маєте простір, який хочете візуалізувати?","contact.area":"Я в Пльзені та працюю з власниками житла, архітекторами й готелями по всій Європі й за її межами.","contact.hours":"Пн–Пт, 9:00–18:00 CET","contact.loc":"Пльзень, Чехія",
 "form.name":"Ім'я та прізвище","form.email":"Ел. пошта","form.service":"Що вам потрібно?","form.notsure":"Ще не знаю","form.phone":"Телефон або WhatsApp (необов'язково)","form.slots":"Вільний час · за чеським часом","form.prev":"Раніші дати","form.next":"Пізніші дати","form.picked":"Ваш дзвінок","form.clear":"Очистити","form.date":"Зручний час для дзвінка (необов'язково)","form.msg":"Розкажіть про простір (необов'язково)","form.send":"Надіслати запит →",
 "foot.tag":"Дизайн інтер'єрів і архітектурна візуалізація. Намальовано з душею в Чехії.","foot.svc":"Послуги","foot.contact":"Контакти","foot.links":"Швидкі посилання","foot.home":"Головна","foot.copy":"© 2026 Олена. Усі права захищені. · Створено з любов'ю в Чехії"
 },
@@ -1029,7 +1033,7 @@ cs:{
 "about.c1":"Komunikujete přímo s autorkou, která váš prostor kreslí","about.c2":"Přesná geometrie: před finální skicou stavím 3D základ ve SketchUpu","about.c3":"Interiéry, domy, krajina a komerční prostory (hotely, kavárny)","about.c4":"Pevná cena a jasné fáze","about.c5":"Pracuji anglicky, ukrajinsky a česky",
 "about.btn":"Povězte mi o svém prostoru",
 "cta.label":"Připraveni začít?","cta.h":"Nakresleme váš prostor dřív, než se postaví.","cta.sub":"Pošlete mi půdorys, reference nebo zadání. Prostuduji podklady, upřesním detaily a připravím pro vás odhad ceny a termínů.","cta.btn":"Domluvit úvodní hovor zdarma","cta.re":"Odpovídám do jednoho pracovního dne · Pevná cena · Plzeň, Česká republika",
-"contact.h":"Kontakt","contact.ready":"Máte na mysli nějaký prostor?","contact.area":"Sídlím v Plzni a pracuji s majiteli domů, architekty a hotely po celé Evropě i mimo ni.","contact.hours":"Po–Pá, 9:00–18:00 SEČ","contact.loc":"Plzeň, Česká republika",
+"contact.h":"Kontakt","contact.ready":"Máte prostor, který chcete vizualizovat?","contact.area":"Sídlím v Plzni a pracuji s majiteli domů, architekty a hotely po celé Evropě i mimo ni.","contact.hours":"Po–Pá, 9:00–18:00 SEČ","contact.loc":"Plzeň, Česká republika",
 "form.name":"Celé jméno","form.email":"E-mail","form.service":"Co potřebujete?","form.notsure":"Zatím nevím","form.phone":"Telefon nebo WhatsApp (nepovinné)","form.slots":"Volné časy · český čas","form.prev":"Dřívější termíny","form.next":"Pozdější termíny","form.picked":"Váš hovor","form.clear":"Zrušit výběr","form.date":"Preferovaný čas hovoru (nepovinné)","form.msg":"Povězte mi o prostoru (nepovinné)","form.send":"Odeslat poptávku →",
 "foot.tag":"Návrhy interiérů a architektonické vizualizace. Kresleno s duší v České republice.","foot.svc":"Služby","foot.contact":"Kontakt","foot.links":"Rychlé odkazy","foot.home":"Domů","foot.copy":"© 2026 Elena. Všechna práva vyhrazena. · Vytvořeno s láskou v České republice"
 }};
