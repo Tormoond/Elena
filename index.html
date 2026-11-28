@@ -211,8 +211,10 @@ section{position:relative;z-index:1;overflow-x:clip}
 .service-card:hover{border-color:rgba(var(--accent-rgb),.5);background:rgba(255,255,255,.06)}
 .service-card.featured{grid-row:span 3;background:rgba(var(--accent-rgb),.12);border-color:rgba(var(--accent-rgb),.35);display:flex;flex-direction:column;padding:var(--s5) var(--s5) 0}
 .popular{position:absolute;top:22px;right:22px;background:var(--accent);color:var(--on-accent);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:100px;font-weight:600}
-.icon-box{width:52px;height:52px;border-radius:12px;background:rgba(var(--accent-rgb),.14);border:1px solid rgba(var(--accent-rgb),.3);display:flex;align-items:center;justify-content:center;margin-bottom:var(--s3)}
+.icon-box{width:64px;height:64px;border-radius:12px;background:rgba(var(--accent-rgb),.14);border:1px solid rgba(var(--accent-rgb),.3);display:flex;align-items:center;justify-content:center;margin-bottom:var(--s3)}
 .icon-box i{font-size:22px;color:var(--accent-soft)}
+.svc-ico{display:block;width:40px;height:40px;background:var(--accent-soft);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;transition:transform .4s var(--ease)}
+.service-card:hover .svc-ico{transform:translateY(-2px) scale(1.05)}
 .service-card h3{font-family:var(--serif);font-size:var(--fs-h3);font-weight:600;line-height:1.2;margin-bottom:10px}
 .service-card.featured h3{font-size:clamp(30px,3vw,38px)}
 .service-card p{font-size:var(--fs-small);line-height:1.65;color:rgba(255,255,255,.7);max-width:52ch}
@@ -654,7 +656,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
     </div>
     <button type="button" class="pal-toggle pal-row" aria-pressed="false"><img src="favicon.ico" alt="" width="40" height="40" decoding="async"><span data-i18n="mm.palette">Change site colours</span></button>
     <a href="#contact" class="btn btn-fill"><span data-i18n="nav.cta">Discuss a project</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-    <a class="mm-mail" href="mailto:lenasorochenk@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>lenasorochenk@gmail.com</a>
+    <a class="mm-mail" href="mailto:elena.rawsketch@proton.me"><i class="fa-solid fa-envelope" aria-hidden="true"></i>elena.rawsketch@proton.me</a>
   </div>
 </div>
 
@@ -692,7 +694,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
 <section id="facts" data-i18n-aria="a.glance" aria-label="At a glance">
   <div class="wrap facts">
     <div class="fact"><div class="num"><span class="counter" data-target="6">6</span></div><div class="lbl" data-i18n="fact.1">Featured projects</div></div>
-    <div class="fact"><div class="num"><span class="counter" data-target="57">57</span></div><div class="lbl" data-i18n="fact.2">Sketches &amp; visualizations in this portfolio</div></div>
+    <div class="fact"><div class="num"><span class="counter" data-target="55">55</span></div><div class="lbl" data-i18n="fact.2">Sketches &amp; visualizations in this portfolio</div></div>
     <div class="fact"><div class="num"><span class="counter" data-target="3">3</span></div><div class="lbl" data-i18n="fact.3">Working languages</div></div>
     <div class="fact"><div class="num"><span class="counter" data-target="1">1</span></div><div class="lbl" data-i18n="fact.4">Visualization &amp; sketches, from idea to finished image</div></div>
   </div>
@@ -710,7 +712,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
     <div class="work-grid">
       <button type="button" class="card wide" data-project="hotel" data-aos="fade-up">
         <div class="card-media"><img src="photo/thumbs/hotel/photo_2026-11-21_18-13-14.jpg" srcset="photo/thumbs/hotel/photo_2026-11-21_18-13-14.jpg 720w, photo/hotel/photo_2026-11-21_18-13-14.jpg 1280w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 58vw" alt="Terraced hotel balconies overlooking a beach and pools" data-i18n-alt="alt.hotel" loading="lazy" width="1280" height="839" decoding="async">
-          <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>6</span>
+          <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>5</span>
           <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
         <div class="card-body"><span class="card-cat" data-i18n="pj.hotel.c">Hospitality · Visualization &amp; sketches</span><h3 data-i18n="pj.hotel.t">Seaside Resort Hotel</h3><p data-i18n="pj.hotel.d">A series of visualizations of a terraced beach hotel: an overall view of the grounds, pool gardens, the lobby lounge and a double-height suite.</p></div>
       </button>
@@ -734,7 +736,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
       </button>
       <button type="button" class="card" data-project="plans" data-aos="fade-up" data-aos-delay="160">
         <div class="card-media"><img src="photo/thumbs/2d%20plans/photo_2026-11-21_18-13-27.jpg" srcset="photo/thumbs/2d%20plans/photo_2026-11-21_18-13-27.jpg 720w, photo/2d%20plans/photo_2026-11-21_18-13-27.jpg 1280w" sizes="(max-width:768px) 100vw, (max-width:1080px) 50vw, 34vw" alt="Rendered floor plan of a house with garage and open living area" data-i18n-alt="alt.plans" loading="lazy" width="1280" height="926" decoding="async">
-          <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>11</span>
+          <span class="card-count"><i class="fa-regular fa-images" aria-hidden="true"></i>10</span>
           <span class="card-open"><span data-i18n="work.open">View visualizations</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
         <div class="card-body"><span class="card-cat" data-i18n="pj.plans.c">Plans · Apartments &amp; houses</span><h3 data-i18n="pj.plans.t">Rendered Floor Plans</h3><p data-i18n="pj.plans.d">Apartments and houses drawn from above, furnished and textured so every room reads at a glance.</p></div>
       </button>
@@ -765,7 +767,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
     <div class="svc-grid">
       <article class="service-card featured" data-aos="fade-up">
         <span class="popular" data-i18n="svc.popular">Most requested</span>
-        <div class="icon-box"><i class="fa-solid fa-couch" aria-hidden="true"></i></div>
+        <div class="icon-box"><span class="svc-ico" style="--ico:url(photo/icons/svc-interior.png)" aria-hidden="true"></span></div>
         <h3 data-i18n="svc.s1h">Interior Visualization</h3>
         <p data-i18n="svc.s1p">Realistic, atmospheric interior images based on your concept, plan or references, room by room.</p>
         <ul>
@@ -777,19 +779,19 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
         <div class="feat-img"><img src="photo/thumbs/home%20in%20wood/photo_2026-11-21_18-13-37.jpg" srcset="photo/thumbs/home%20in%20wood/photo_2026-11-21_18-13-37.jpg 720w, photo/home%20in%20wood/photo_2026-11-21_18-13-37.jpg 1280w" sizes="(max-width:768px) 100vw, 40vw" alt="Living room with a cream sofa, marble wall and dark blue shelving" data-i18n-alt="alt.feat" loading="lazy" width="1280" height="775" decoding="async"></div>
       </article>
       <article class="service-card" data-aos="fade-up" data-aos-delay="80">
-        <div class="icon-box"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i></div>
+        <div class="icon-box"><span class="svc-ico" style="--ico:url(photo/icons/svc-commercial.png)" aria-hidden="true"></span></div>
         <h3 data-i18n="svc.s2h">Commercial Space Visualization</h3>
         <p data-i18n="svc.s2p">Concept visualizations for hotels, cafés, bars and guesthouses that capture the atmosphere and mood of the venue, for pitching an idea or attracting investors.</p>
         <a href="#contact" class="more" data-svc="1" data-i18n="svc.more">Ask about this →</a>
       </article>
       <article class="service-card" data-aos="fade-up" data-aos-delay="160">
-        <div class="icon-box"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
+        <div class="icon-box"><span class="svc-ico" style="--ico:url(photo/icons/svc-architecture.png)" aria-hidden="true"></span></div>
         <h3 data-i18n="svc.s3h">Architectural &amp; Landscape Visualization</h3>
         <p data-i18n="svc.s3p">Visualizations of facades, houses, cottages and landscapes in their surroundings: striking views for presenting to clients, developers and investors.</p>
         <a href="#contact" class="more" data-svc="2" data-i18n="svc.more">Ask about this →</a>
       </article>
       <article class="service-card" data-aos="fade-up" data-aos-delay="240">
-        <div class="icon-box"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></div>
+        <div class="icon-box"><span class="svc-ico" style="--ico:url(photo/icons/svc-plans.png)" aria-hidden="true"></span></div>
         <h3 data-i18n="pj.plans.t">Rendered Floor Plans</h3>
         <p data-i18n="svc.s4p">Clear, colourful plans that make a layout easy to understand, ready for listings, brochures and presentations.</p>
         <a href="#contact" class="more" data-svc="3" data-i18n="svc.more">Ask about this →</a>
@@ -869,7 +871,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
       <div class="c-info">
         <h3 data-i18n="contact.ready">Have a space you want to visualize?</h3>
         <p data-i18n="contact.area">Based in Plzeň, working with homeowners, architects and hotels across Europe and beyond.</p>
-        <a class="c-line big" href="mailto:lenasorochenk@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>lenasorochenk@gmail.com</a>
+        <a class="c-line big" href="mailto:elena.rawsketch@proton.me"><i class="fa-solid fa-envelope" aria-hidden="true"></i>elena.rawsketch@proton.me</a>
         <a class="c-line" href="https://wa.me/420728256152" target="_blank" rel="noopener" aria-label="WhatsApp +420 728 256 152"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>+420 728 256 152</a>
         <a class="c-line" href="https://www.elenadesigns.com"><i class="fa-solid fa-globe" aria-hidden="true"></i>www.elenadesigns.com</a>
         <a class="c-line" href="https://instagram.com/elena.sketch"><i class="fa-brands fa-instagram" aria-hidden="true"></i>@elena.sketch</a>
@@ -940,7 +942,7 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
       <li><a href="#services" data-i18n="svc.s3h">Architectural &amp; Landscape Visualization</a></li>
       <li><a href="#services" data-i18n="pj.plans.t">Rendered Floor Plans</a></li></ul></div>
     <div><h4 data-i18n="foot.contact">Contact</h4><ul>
-      <li><a href="mailto:lenasorochenk@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>lenasorochenk@gmail.com</a></li>
+      <li><a href="mailto:elena.rawsketch@proton.me"><i class="fa-solid fa-envelope" aria-hidden="true"></i>elena.rawsketch@proton.me</a></li>
       <li><a href="https://instagram.com/elena.sketch"><i class="fa-brands fa-instagram" aria-hidden="true"></i>@elena.sketch</a></li>
       <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span data-i18n="contact.loc">Plzeň, Czech Republic</span></li></ul></div>
     <div><h4 data-i18n="foot.links">Quick links</h4><ul>
@@ -973,11 +975,11 @@ html[data-palette=b] .foot-top:hover,html[data-palette=b] .foot-top:active{color
 <script>
 /* ---------- projects ---------- */
 const PROJECTS={
-  hotel:{dir:'hotel',files:['18-13-14','18-13-19','18-13-20','18-13-22','18-13-23','18-13-25']},
+  hotel:{dir:'hotel',files:['18-13-14','18-13-19','18-13-20','18-13-22','18-13-23']},
   h92:{dir:'Hotel 92',files:['18-14-02 (2)','18-14-03','18-14-04 (2)','18-14-04','18-14-05','18-14-06']},
   lake:{dir:'pansion',files:['18-13-40 (2)','18-13-40','18-13-41','18-13-42','18-13-43','18-13-44']},
   wood:{dir:'home in wood',files:['18-13-35','18-13-36','18-13-37','18-13-38','18-13-39','18-13-56','18-13-57 (2)']},
-  plans:{dir:'2d plans',files:['18-13-26','18-13-27','18-13-27 (2)','18-13-28','18-13-30','18-13-31 (2)','18-13-31','18-13-32','18-13-33','18-13-34','18-14-00']},
+  plans:{dir:'2d plans',files:['18-13-26','18-13-27','18-13-27 (2)','18-13-28','18-13-30','18-13-31 (2)','18-13-31','18-13-32','18-13-33','18-13-34']},
   certs:{urls:['photo/certificates/cert-interior-sketching.jpg','photo/certificates/cert-sketchup-ipad.jpg']},
   int:{dir:'oter works',files:['18-13-44 (2)','18-13-45','18-13-46','18-13-47 (2)','18-13-47','18-13-48','18-13-49 (2)','18-13-49','18-13-50','18-13-51','18-13-52 (2)','18-13-52','18-13-53','18-13-54','18-13-55 (2)','18-13-55','18-13-57','18-13-58','18-13-59','18-14-00 (2)','18-14-02']}
 };
