@@ -24,21 +24,21 @@
       sending: "Sending…",
       okH: "Got it, thank you.",
       okP: "I'll reply within one working day, usually with a few questions about the space.",
-      fail: "Couldn't send. Please try again or write to elena.rawsketch@proton.me.",
+      fail: "Couldn't send. Please try again or write to elena.rawsketch@gmail.com.",
     },
     uk: {
       need: "Будь ласка, вкажіть ім'я та email.",
       sending: "Надсилаємо…",
       okH: "Отримала, дякую!",
       okP: "Відповім протягом робочого дня, зазвичай із кількома запитаннями про простір.",
-      fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на elena.rawsketch@proton.me.",
+      fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на elena.rawsketch@gmail.com.",
     },
     cs: {
       need: "Vyplňte prosím jméno a e-mail.",
       sending: "Odesílám…",
       okH: "Mám to, děkuji.",
       okP: "Odpovím do jednoho pracovního dne, obvykle s pár otázkami k prostoru.",
-      fail: "Odeslání se nepovedlo. Zkuste to znovu nebo napište na elena.rawsketch@proton.me.",
+      fail: "Odeslání se nepovedlo. Zkuste to znovu nebo napište na elena.rawsketch@gmail.com.",
     },
   };
   const t = () => T[document.documentElement.lang] || T.en;
