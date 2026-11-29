@@ -13,7 +13,7 @@
 
 (function () {
   // 👉 Paste the Web app URL from Apps Script (Deploy → Manage deployments). It ends with /exec
-  const SCRIPT_URL = "https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLSrearS4lhKQ2T1fC63UrQwxhlXFLcnbAK8ETvwDRC8aBslE_Wo6K66WChYtNULwv/exec";
 
   const form = document.getElementById("contact-form");
   if (!form) return;
