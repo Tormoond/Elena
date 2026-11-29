@@ -264,7 +264,7 @@ Palettes (both defined as CSS variables; `html[data-palette=b]` = light):
 
 - [ ] **Branches:** the terracotta dark palette and the later work (rows 31–37) are on `terracotta-dark-palette`. `main` (what Pages likely serves) still has the gold/Aloe/Tobacco dark palette. Decide what to merge.
 - [ ] **Leftover "interior design" wording after the rebrand:** footer tagline `foot.tag` ("Interior design and architectural visualization…"), meta/OG description ("Elena designs and draws interiors…"), the "Interiors Collection" title, the CTA button "Book your free intro call" (the text above it no longer mentions a call) — review with Elena.
-- [ ] Form backend notifications still go to the old Gmail (`NOTIFY_EMAIL` in `book/google-apps-script.gs`); change it if Elena wants form copies at the Proton address.
+- [x] Form backend now belongs to **elena.rawsketch@gmail.com**: the Google Sheet lives in that account, `NOTIFY_EMAIL` sends copies there, and the Telegram bot is that account's bot (token and chat id in Script Properties). The site itself still shows elena.rawsketch@proton.me.
 - [ ] The "www.elenadesigns.com" link in the contact block points to the old domain. Remove it or replace it.
 - [ ] The dropdown in the form still uses the generic Font Awesome icons (couch, mug…), not the new line-art service icons.
 - [ ] Design-check warnings left standing: coloured glow under the language pill / day pill; "cream background" warning (client-chosen Milk Foam).

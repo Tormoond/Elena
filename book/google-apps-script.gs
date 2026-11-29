@@ -1,7 +1,10 @@
 /**
  * google-apps-script.gs
- * Paste into a Google Sheet owned by lenasorochenk@gmail.com:
- *   Extensions → Apps Script → replace Code.gs with this file.
+ * Paste into a Google Sheet owned by elena.rawsketch@gmail.com:
+ *   sign in as elena.rawsketch@gmail.com → https://docs.google.com/spreadsheets → Blank spreadsheet
+ *   → Extensions → Apps Script → replace Code.gs with this file.
+ * Requests land in that sheet (tab "Заявки"), in the Telegram bot made for this account,
+ * and in the elena.rawsketch@gmail.com inbox.
  *
  * On every consultation request from the website it:
  *   1. adds a row to the "Заявки" sheet,
@@ -20,7 +23,7 @@
 const SHEET_NAME = "Заявки";
 const HEADERS = ["Дата заявки", "Ім'я", "Email", "Телефон", "Послуга", "Бажаний час", "Повідомлення", "Мова", "Сторінка"];
 const DEFAULT_WHATSAPP_PHONE = "+420728345904";
-const NOTIFY_EMAIL = "lenasorochenk@gmail.com";
+const NOTIFY_EMAIL = "elena.rawsketch@gmail.com";
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
