@@ -2,7 +2,7 @@
  * consultation-form.js
  * Sends the "Discuss a project" form (#contact-form in index.html) to a
  * Google Apps Script web app, which writes a row to Google Sheets
- * (lenasorochenk@gmail.com) and pings WhatsApp. See google-apps-script.gs.
+ * and notifies Telegram (+ optional WhatsApp, email). See google-apps-script.gs.
  *
  * Loaded at the end of index.html:
  *   <script src="book/consultation-form.js"></script>
