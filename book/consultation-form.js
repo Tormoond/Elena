@@ -2,7 +2,7 @@
  * consultation-form.js
  * Sends the "Discuss a project" form (#contact-form in index.html) to a
  * Google Apps Script web app, which writes a row to Google Sheets
- * (lenasorochenk@gmail.com) and pings WhatsApp. See google-apps-script.gs.
+ * and notifies Telegram (+ optional WhatsApp, email). See google-apps-script.gs.
  *
  * Loaded at the end of index.html:
  *   <script src="book/consultation-form.js"></script>
@@ -13,7 +13,7 @@
 
 (function () {
   // 👉 Paste the Web app URL from Apps Script (Deploy → Manage deployments). It ends with /exec
-  const SCRIPT_URL = "https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_ID/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLSrearS4lhKQ2T1fC63UrQwxhlXFLcnbAK8ETvwDRC8aBslE_Wo6K66WChYtNULwv/exec";
 
   const form = document.getElementById("contact-form");
   if (!form) return;
@@ -24,21 +24,21 @@
       sending: "Sending…",
       okH: "Got it, thank you.",
       okP: "I'll reply within one working day, usually with a few questions about the space.",
-      fail: "Couldn't send. Please try again or write to lenasorochenk@gmail.com.",
+      fail: "Couldn't send. Please try again or write to elena.rawsketch@gmail.com.",
     },
     uk: {
       need: "Будь ласка, вкажіть ім'я та email.",
       sending: "Надсилаємо…",
       okH: "Отримала, дякую!",
       okP: "Відповім протягом робочого дня, зазвичай із кількома запитаннями про простір.",
-      fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на lenasorochenk@gmail.com.",
+      fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть на elena.rawsketch@gmail.com.",
     },
     cs: {
       need: "Vyplňte prosím jméno a e-mail.",
       sending: "Odesílám…",
       okH: "Mám to, děkuji.",
       okP: "Odpovím do jednoho pracovního dne, obvykle s pár otázkami k prostoru.",
-      fail: "Odeslání se nepovedlo. Zkuste to znovu nebo napište na lenasorochenk@gmail.com.",
+      fail: "Odeslání se nepovedlo. Zkuste to znovu nebo napište na elena.rawsketch@gmail.com.",
     },
   };
   const t = () => T[document.documentElement.lang] || T.en;
